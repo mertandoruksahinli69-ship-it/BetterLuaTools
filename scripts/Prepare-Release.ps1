@@ -20,10 +20,11 @@ if (-not (Test-Path -LiteralPath $prepareCompiler)) {
 }
 if ((Get-AuthenticodeSignature -LiteralPath $prepareCompiler).Status -ne 'Valid') { throw 'Compiler signature invalid.' }
 $prepareRuntime = Join-Path $prepareRoot '.tools/old-setup/tmp/MicrosoftEdgeWebView2RuntimeInstallerX64.exe'
-if (-not (Test-Path -LiteralPath $prepareRuntime)) {
+if (-not (Test-Path -LiteralPath $prepareRuntime) -or (Get-Item -LiteralPath $prepareRuntime).Length -lt 50MB) {
     New-Item -ItemType Directory -Path (Split-Path -Parent $prepareRuntime) -Force | Out-Null
-    Invoke-WebRequest 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $prepareRuntime
+    Invoke-WebRequest 'https://go.microsoft.com/fwlink/?LinkId=2124701' -OutFile $prepareRuntime
 }
+if ((Get-Item -LiteralPath $prepareRuntime).Length -lt 50MB) { throw 'Expected full x64 offline runtime, not the online bootstrapper.' }
 $prepareSignature = Get-AuthenticodeSignature -LiteralPath $prepareRuntime
 if ($prepareSignature.Status -ne 'Valid' -or $prepareSignature.SignerCertificate.Subject -notmatch 'Microsoft Corporation') {
     throw 'WebView2 installer signature invalid.'

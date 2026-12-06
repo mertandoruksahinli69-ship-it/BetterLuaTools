@@ -15,6 +15,7 @@ foreach ($releaseInput in @($Dotnet, $InnoCompiler, $WebViewInstaller)) {
     if (-not (Test-Path -LiteralPath $releaseInput)) { throw "Missing build input: $releaseInput" }
 }
 $releaseSignature = Get-AuthenticodeSignature -LiteralPath $WebViewInstaller
+if ((Get-Item -LiteralPath $WebViewInstaller).Length -lt 50MB) { throw 'Full offline WebView2 runtime required; bootstrapper rejected.' }
 if ($releaseSignature.Status -ne 'Valid' -or $releaseSignature.SignerCertificate.Subject -notmatch 'Microsoft Corporation') {
     throw 'The offline WebView2 installer must have a valid Microsoft signature.'
 }

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const version = '1.1.4';
+  const version = '1.1.5';
   if (window.__BetterSteamTools?.version === version) return;
   window.__BetterSteamTools?.dispose();
   const text = __BST_TEXT__;
