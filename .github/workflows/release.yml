@@ -1,0 +1,77 @@
+name: Build and publish BetterLuaTools
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: betterluatools-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: windows-2022
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: 8.0.x
+      - name: Determine stable release version
+        id: version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [xml]$project = Get-Content src/LuaToolsGui/LuaToolsGui.csproj
+          $version = $project.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Only stable three-part versions are published.' }
+          "tag=v$version" >> $env:GITHUB_OUTPUT
+          gh release view "v$version" --repo $env:GITHUB_REPOSITORY 2>$null
+          "publish=$($LASTEXITCODE -ne 0)".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+          exit 0
+      - name: Prepare verified compiler and WebView2 runtime
+        if: steps.version.outputs.publish == 'true'
+        shell: pwsh
+        run: ./scripts/Prepare-Release.ps1 -InstallTestRuntime
+      - name: Test release
+        if: steps.version.outputs.publish == 'true'
+        shell: pwsh
+        run: |
+          dotnet test tests/LuaToolsGui.Tests/LuaToolsGui.Tests.csproj -c Release --logger "trx;LogFileName=release.trx" --nologo
+          if ($LASTEXITCODE -ne 0) { throw 'Release tests failed.' }
+          python scripts/check-i18n.py
+          if ($LASTEXITCODE -ne 0) { throw 'Localization validation failed.' }
+      - name: Build self-contained app and installer
+        if: steps.version.outputs.publish == 'true'
+        shell: pwsh
+        run: ./scripts/Build-Release.ps1 -Dotnet (Get-Command dotnet).Source
+      - name: Verify profile-preserving upgrade
+        if: steps.version.outputs.publish == 'true'
+        shell: pwsh
+        run: |
+          ./scripts/Test-SetupUpgrade.ps1
+          ./scripts/Test-ApplicationUpdater.ps1
+      - name: Publish verified release assets
+        if: steps.version.outputs.publish == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release create $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --draft --title "BetterLuaTools $env:RELEASE_TAG" --notes-file CHANGELOG.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release creation failed.' }
+          $assets = Get-ChildItem dist -File | Where-Object { $_.Extension -in '.exe','.zip' -or $_.Name -in 'SHA256SUMS.txt','DOGRULAMA.md' } | ForEach-Object FullName
+          gh release upload $env:RELEASE_TAG @assets --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Asset upload failed; release remains a draft.' }
+          gh release edit $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY --draft=false --latest
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed.' }
+      - name: Save test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: test-evidence
+          path: tests/LuaToolsGui.Tests/TestResults/*.trx
+          if-no-files-found: ignore

@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- hu -->
+  <data name="Nav_Home" xml:space="preserve"><value>Kezdőlap</value></data>
+  <data name="Nav_Add" xml:space="preserve"><value>Hozzáadás</value></data>
+  <data name="Nav_Manage" xml:space="preserve"><value>Kezelés</value></data>
+  <data name="Nav_Mode" xml:space="preserve"><value>Mód</value></data>
+  <data name="Nav_Fixes" xml:space="preserve"><value>Javítások</value></data>
+  <data name="Nav_RestartSteam" xml:space="preserve"><value>Steam újraindítása</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Nav_SignInDiscord" xml:space="preserve"><value>Bejelentkezés Discorddal</value></data>
+  <data name="Nav_WaitingForBrowser" xml:space="preserve"><value>Várakozás a böngészőre…</value></data>
+  <data name="Nav_Footer_Guest" xml:space="preserve"><value>Böngészés vendégként</value></data>
+  <data name="Nav_Footer_LoggedIn" xml:space="preserve"><value>Bejelentkezve</value></data>
+  <data name="Main_RestartSteam_Ask" xml:space="preserve"><value>Újraindítod most a Steamet? Ez bezárja a Steamet és az összes futó játékot, majd újraindítja.</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Beállítások</value></data>
+  <data name="Settings_Section_Account" xml:space="preserve"><value>FIÓK</value></data>
+  <data name="Settings_Section_General" xml:space="preserve"><value>ÁLTALÁNOS</value></data>
+  <data name="Settings_Section_Steam" xml:space="preserve"><value>STEAM</value></data>
+  <data name="Settings_Section_Install" xml:space="preserve"><value>TELEPÍTÉS</value></data>
+  <data name="Settings_Section_Community" xml:space="preserve"><value>KÖZÖSSÉG</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>Kijelentkezés</value></data>
+  <data name="Settings_BrowsingAsGuest" xml:space="preserve"><value>Böngészés vendégként</value></data>
+  <data name="Settings_GuestHint" xml:space="preserve"><value>Jelentkezz be a manifestek és DLC-feloldások letöltéséhez</value></data>
+  <data name="Settings_SignInDiscord" xml:space="preserve"><value>Bejelentkezés Discorddal</value></data>
+  <data name="Settings_BotCode_Hint" xml:space="preserve"><value>Van kódod? Futtasd a /login parancsot a Discordon, és add meg itt.</value></data>
+  <data name="Settings_BotCode_Placeholder" xml:space="preserve"><value>A3X9K2</value></data>
+  <data name="Settings_BotCode_Redeem" xml:space="preserve"><value>Beváltás</value></data>
+  <data name="Settings_BotCode_Expired" xml:space="preserve"><value>A kód lejárt — futtasd újra a /login parancsot.</value></data>
+  <data name="Settings_BotCode_Invalid" xml:space="preserve"><value>Érvénytelen vagy ismeretlen kód.</value></data>
+  <data name="Settings_BotCode_ServerError" xml:space="preserve"><value>Szerverhiba — próbáld újra.</value></data>
+  <data name="Settings_BotLink_Title" xml:space="preserve"><value>Fejezd be a fiókod összekapcsolását</value></data>
+  <data name="Settings_BotLink_Body" xml:space="preserve"><value>Ideiglenes Discord-fiókkal vagy bejelentkezve. Jelentkezz be a lua.tools oldalon, majd futtasd újra a /login parancsot, és add meg a kódot a teljes fiókod összekapcsolásához.</value></data>
+  <data name="Settings_BotLink_Dismiss" xml:space="preserve"><value>Elvetés</value></data>
+  <data name="Settings_LoginRequired" xml:space="preserve"><value>Ehhez a művelethez bejelentkezés szükséges.</value></data>
+  <data name="Settings_ManageKeyHintPrefix" xml:space="preserve"><value>Kezeld a Hubcap API-kulcsodat és profilodat itt:</value></data>
+  <data name="Settings_Section_Hubcap" xml:space="preserve"><value>HUBCAP</value></data>
+  <data name="Settings_HubcapKey" xml:space="preserve"><value>Hubcap API-kulcs</value></data>
+  <data name="Settings_HubcapKey_Hint" xml:space="preserve"><value>Illeszd be a személyes Hubcap API-kulcsodat a Hubcap manifesztek feloldásához. Az alkalmazás a kulcsoddal közvetlenül a Hubcaphez csatlakozik.</value></data>
+  <data name="Settings_HubcapKeyPlaceholder" xml:space="preserve"><value>Illeszd be az API-kulcsodat (smm_…)</value></data>
+  <data name="Settings_HubcapValidate" xml:space="preserve"><value>Ellenőrzés és mentés</value></data>
+  <data name="Settings_HubcapClear" xml:space="preserve"><value>Törlés</value></data>
+  <data name="Settings_HubcapGetKey" xml:space="preserve"><value>Szerezz kulcsot itt:</value></data>
+  <data name="Settings_HubcapKeyOk" xml:space="preserve"><value>{0}/{1} kérés ma</value></data>
+  <data name="Settings_HubcapKeyOkExpiry" xml:space="preserve"><value>{0}/{1} ma · lejár: {2}</value></data>
+  <data name="Settings_HubcapKeyBad" xml:space="preserve"><value>Ez nem tűnik érvényes kulcsnak (smm_…).</value></data>
+  <data name="Settings_HubcapKeyError" xml:space="preserve"><value>A kulcs nem ellenőrizhető — lehet, hogy érvénytelen, lejárt, vagy a Hubcap nem elérhető.</value></data>
+  <data name="Settings_HubcapActive" xml:space="preserve"><value>Aktív</value></data>
+  <data name="Settings_HubcapRefresh" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Nyelv</value></data>
+  <data name="Settings_Language_Hint" xml:space="preserve"><value>Válaszd ki az alkalmazás megjelenítési nyelvét. Újraindítás után lép érvénybe.</value></data>
+  <data name="Settings_Language_SystemDefault" xml:space="preserve"><value>Rendszer alapértelmezett</value></data>
+  <data name="Settings_Dns" xml:space="preserve"><value>DNS-feloldás</value></data>
+  <data name="Settings_Dns_Hint" xml:space="preserve"><value>Ha a szolgáltatód blokkolja a lua.tools-t, az alkalmazás a rendszer feloldója helyett a Cloudflare-en (1.1.1.1) keresztül oldhatja fel a címeket. Az „Automatikus” csak a szokásos DNS hibája után vált át.</value></data>
+  <data name="Settings_Dns_Auto" xml:space="preserve"><value>Automatikus</value></data>
+  <data name="Settings_Dns_Always" xml:space="preserve"><value>Mindig a Cloudflare használata</value></data>
+  <data name="Settings_Dns_Never" xml:space="preserve"><value>Csak a rendszer DNS-e</value></data>
+  <data name="Settings_SteamLocation" xml:space="preserve"><value>Steam helye</value></data>
+  <data name="Settings_Change" xml:space="preserve"><value>Módosítás…</value></data>
+  <data name="Settings_Open" xml:space="preserve"><value>Megnyitás</value></data>
+  <data name="Settings_ResetToAuto" xml:space="preserve"><value>Visszaállítás automatikusra</value></data>
+  <data name="Settings_AutoUpdateApps" xml:space="preserve"><value>Játékok automatikus frissítése (ne zárolja a manifesteket)</value></data>
+  <data name="Settings_AutoUpdateApps_Hint" xml:space="preserve"><value>Verzió rögzítése nélkül telepít, így a Steam naprakészen tartja a játékokat. Kapcsold ki, hogy a játékokat a letöltött verzióra zárold.</value></data>
+  <data name="Settings_DonateKeys" xml:space="preserve"><value>Visszafejtő kulcsok adományozása</value></data>
+  <data name="Settings_DonateKeys_Hint" xml:space="preserve"><value>Oszd meg a felesleges Steam-depó visszafejtő kulcsaidat, hogy bővítsd a közösségi készletet. Csak ellenőrzött kulcsok kerülnek elküldésre — fiókadatok vagy személyes adatok nélkül.</value></data>
+  <data name="Settings_SteamNotFound" xml:space="preserve"><value>A Steam nem található</value></data>
+  <data name="Settings_SteamSource_Custom" xml:space="preserve"><value>Egyéni hely</value></data>
+  <data name="Settings_SteamSource_NotFound" xml:space="preserve"><value>Nem található</value></data>
+  <data name="Settings_SteamSource_Auto" xml:space="preserve"><value>Automatikusan észlelve a beállításjegyzékből</value></data>
+  <data name="Settings_SteamWarning_NoExe" xml:space="preserve"><value>A steam.exe nem található ebben a mappában.</value></data>
+  <data name="Settings_ChooseSteamFolder" xml:space="preserve"><value>Válaszd ki a Steam mappádat</value></data>
+  <data name="Lang_Changed_Title" xml:space="preserve"><value>Nyelv megváltozott</value></data>
+  <data name="Lang_Changed_Body" xml:space="preserve"><value>Indítsd újra az alkalmazást az új nyelv alkalmazásához.</value></data>
+  <data name="Lang_Changed_Restart" xml:space="preserve"><value>Újraindítás most</value></data>
+  <data name="Home_Welcome" xml:space="preserve"><value>Üdvözöl a BetterLuaTools</value></data>
+  <data name="Home_LuasOnBoard" xml:space="preserve"><value>Hozzáadott Luák</value></data>
+  <data name="Home_LastAdded" xml:space="preserve"><value>UTOLJÁRA HOZZÁADVA</value></data>
+  <data name="Home_PluginStatus" xml:space="preserve"><value>Bővítmény állapota</value></data>
+  <data name="Home_RecentlyAdded" xml:space="preserve"><value>Nemrég hozzáadott</value></data>
+  <data name="Home_ViewDetails" xml:space="preserve"><value>Részletek megtekintése</value></data>
+  <data name="Home_CheckingSteam" xml:space="preserve"><value>Steam ellenőrzése…</value></data>
+  <data name="Home_SteamDetected" xml:space="preserve"><value>Steam észlelve · {0}</value></data>
+  <data name="Home_SteamNotFound" xml:space="preserve"><value>A Steam nem található — add meg a helyét a Beállításokban.</value></data>
+  <data name="Home_BrowsingAsGuest" xml:space="preserve"><value>Böngészés vendégként</value></data>
+  <data name="Home_SignedIn" xml:space="preserve"><value>Bejelentkezve</value></data>
+  <data name="Home_SignedInAs" xml:space="preserve"><value>Bejelentkezve mint {0}</value></data>
+  <data name="Home_NoModeSelected" xml:space="preserve"><value>Nincs kiválasztott mód</value></data>
+  <data name="Home_ModeIs" xml:space="preserve"><value>Mód · {0}</value></data>
+  <data name="Mode_Title" xml:space="preserve"><value>Mód</value></data>
+  <data name="Mode_Subtitle" xml:space="preserve"><value>Váltsd át a BetterLuaTools-szal hozzáadott játékok feloldásához használt háttérrendszert — egyszerre csak egy aktív.</value></data>
+  <data name="Mode_CheckForUpdates" xml:space="preserve"><value>Frissítések keresése</value></data>
+  <data name="Mode_Active" xml:space="preserve"><value>AKTÍV</value></data>
+  <data name="Mode_Recommended" xml:space="preserve"><value>AJÁNLOTT</value></data>
+  <data name="Mode_Confirm_Body" xml:space="preserve"><value>A Steam bezárul, hogy a fájljai módosíthatók legyenek, majd automatikusan újraindul. Minden futó játék vagy letöltés leáll.</value></data>
+  <data name="Mode_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Mode_CloseSteamContinue" xml:space="preserve"><value>Steam bezárása és folytatás</value></data>
+  <data name="Mode_Desc_Bst" xml:space="preserve"><value>Az OpenSteamTools nyílt forráskódú forkja, amelyet a LuaTools csapata aktívan karbantart. Javításokkal és új funkciókkal!</value></data>
+  <data name="Mode_CloudRedirect_Manage" xml:space="preserve"><value>Kezelés</value></data>
+  <data name="Mode_CloudRedirect_LaunchFailed" xml:space="preserve"><value>A CloudRedirect letöltése vagy indítása nem sikerült.</value></data>
+  <data name="Mode_Desc_Ost" xml:space="preserve"><value>Hivatalos stabil OpenSteamTool-kiadások a GitHubról.</value></data>
+  <data name="Mode_Err_UpstreamIncompatible" xml:space="preserve"><value>Az OpenSteamTool 1.4.8 nem kompatibilis ezzel a Steam-verzióval. Telepítsd a mellékelt BetterSteamTools v1.0.4 verziót.</value></data>
+  <data name="Mode_UserManaged" xml:space="preserve"><value>Innentől a tiéd a pálya</value></data>
+  <data name="Mode_Desc_Custom" xml:space="preserve"><value>Használd a saját feloldó megoldásodat, nem nyúlunk hozzá</value></data>
+  <data name="Mode_Name_Custom" xml:space="preserve"><value>Saját feloldó</value></data>
+  <data name="Mode_Experimental" xml:space="preserve"><value>KÍSÉRLETI</value></data>
+  <data name="Mode_CloudRedirectSupport" xml:space="preserve"><value>CLOUDREDIRECT TÁMOGATÁS</value></data>
+  <data name="Mode_CloudRedirect_AddonDesc" xml:space="preserve"><value>Visszahozza a natív Steam Cloud támogatást külső tárhelyszolgáltatókon keresztül, mint a Google Drive / OneDrive / Cloudflare R2 és mások. Jelenleg csak a OpenSteamTools / BetterSteamTools móddal kompatibilis. Ne feledd bekapcsolás után a "Kezelés" gombra kattintva beállítani, majd indítsd újra a Steamet!</value></data>
+  <data name="Mode_CloudRedirect_Locked" xml:space="preserve"><value>Válaszd a OpenSteamTools / BetterSteamTools módot a CloudRedirect használatához.</value></data>
+  <data name="Mode_CloudRedirect_Enable" xml:space="preserve"><value>Bekapcsolás</value></data>
+  <data name="Mode_CloudRedirect_Disable" xml:space="preserve"><value>Kikapcsolás</value></data>
+  <data name="Mode_CloudRedirect_Status_Enabled" xml:space="preserve"><value>Bekapcsolva.</value></data>
+  <data name="Mode_CloudRedirect_Status_Disabled" xml:space="preserve"><value>Telepítve, de kikapcsolva.</value></data>
+  <data name="Mode_CloudRedirect_Status_NotInstalled" xml:space="preserve"><value>Még nincs telepítve.</value></data>
+  <data name="Mode_CloudRedirect_Status_UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Enabled" xml:space="preserve"><value>Bekapcsolva — indítsd újra a Steamet az alkalmazáshoz.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Disabled" xml:space="preserve"><value>Kikapcsolva — indítsd újra a Steamet az alkalmazáshoz.</value></data>
+  <data name="Mode_CloudRedirect_Toast_Updated" xml:space="preserve"><value>Frissítve — indítsd újra a Steamet az alkalmazáshoz.</value></data>
+  <data name="Onboarding_Title" xml:space="preserve"><value>Üdvözlünk a BetterLuaTools alkalmazásban!</value></data>
+  <data name="Onboarding_SignIn_Blurb" xml:space="preserve"><value>Jelentkezz be a játékok és javítások hozzáadásának feloldásához.</value></data>
+  <data name="Onboarding_SignedIn" xml:space="preserve"><value>Bejelentkezve ✓</value></data>
+  <data name="Onboarding_Recommended_Title" xml:space="preserve"><value>Ajánlott beállítások alkalmazása</value></data>
+  <data name="Onboarding_Recommended_Detail" xml:space="preserve"><value>Mód: BetterSteamTools · FastFetch bekapcsolva</value></data>
+  <data name="Onboarding_Plugin_Title" xml:space="preserve"><value>Híres bővítményünk telepítése</value></data>
+  <data name="Onboarding_Plugin_Detail" xml:space="preserve"><value>Hozzáadja az „Add via LuaTools” gombot a Steam áruház oldalaihoz.</value></data>
+  <data name="Onboarding_Yes" xml:space="preserve"><value>Igen, kérem</value></data>
+  <data name="Onboarding_No" xml:space="preserve"><value>Nem, köszönöm</value></data>
+  <data name="Onboarding_Go" xml:space="preserve"><value>Vágjunk bele!</value></data>
+  <data name="Onboarding_Applying" xml:space="preserve"><value>Beállítás folyamatban…</value></data>
+  <data name="Mode_Checking" xml:space="preserve"><value>Ellenőrzés…</value></data>
+  <data name="Mode_StatusUnavailable" xml:space="preserve"><value>Állapot nem elérhető (offline?)</value></data>
+  <data name="Mode_NotActive" xml:space="preserve"><value>Nem aktív</value></data>
+  <data name="Mode_NotInstalled" xml:space="preserve"><value>Nincs telepítve</value></data>
+  <data name="Mode_UpToDate" xml:space="preserve"><value>Naprakész</value></data>
+  <data name="Mode_UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el</value></data>
+  <data name="Mode_Btn_Reinstall" xml:space="preserve"><value>Újratelepítés</value></data>
+  <data name="Mode_Btn_Update" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Mode_Btn_Install" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Mode_Btn_Switch" xml:space="preserve"><value>Váltás erre</value></data>
+  <data name="Mode_Confirm_Reinstall" xml:space="preserve"><value>Újratelepíted a következőt: {0}?</value></data>
+  <data name="Mode_Confirm_Switch" xml:space="preserve"><value>Váltasz erre: {0}?</value></data>
+  <data name="Mode_Toast_Updated" xml:space="preserve"><value>Mód frissítve</value></data>
+  <data name="Mode_Toast_Updated_Restarting" xml:space="preserve"><value>A(z) {0} telepítve — a Steam újraindul.</value></data>
+  <data name="Mode_Toast_Updated_Start" xml:space="preserve"><value>A(z) {0} telepítve. Indítsd el a Steamet a használatához.</value></data>
+  <data name="Mode_Toast_InstallFailed" xml:space="preserve"><value>Telepítés sikertelen</value></data>
+  <data name="Mode_Toast_InstallFailed_Body" xml:space="preserve"><value>Hiba történt.</value></data>
+  <data name="Drop_Title" xml:space="preserve"><value>Húzd ide a .lua, .manifest vagy .zip fájlokat</value></data>
+  <data name="Drop_BrowseFiles" xml:space="preserve"><value>Fájlok tallózása…</value></data>
+  <data name="Drop_Picker_Title" xml:space="preserve"><value>.lua / .manifest / .zip fájlok kiválasztása</value></data>
+  <data name="Drop_Picker_Filter" xml:space="preserve"><value>Lua / manifest / zip|*.lua;*.manifest;*.zip|Minden fájl|*.*</value></data>
+  <data name="Drop_Nothing" xml:space="preserve"><value>Nincs mit telepíteni — húzz ide .lua, .manifest vagy .zip fájlokat.</value></data>
+  <data name="Drop_Confirm_Replace" xml:space="preserve"><value>Lecseréled a következőt: „{0}”?</value></data>
+  <data name="Drop_Confirm_NoChanges" xml:space="preserve"><value>Nincs depó-/DLC-változás — ugyanaz a tartalom.</value></data>
+  <data name="Drop_NothingInstalled" xml:space="preserve"><value>Semmi sem lett telepítve (megszakítva vagy fel nem ismert fájlnevek).</value></data>
+  <data name="Drop_Count_Luas" xml:space="preserve"><value>{0} lua</value></data>
+  <data name="Drop_Count_Manifests" xml:space="preserve"><value>{0} manifest</value></data>
+  <data name="Drop_Result_Installed" xml:space="preserve"><value>{0} telepítve a Steamre.</value></data>
+  <data name="Drop_Result_Failed" xml:space="preserve"><value> {0} fájl sikertelen — zárd be a Steamet, és próbáld újra.</value></data>
+  <data name="Common_SearchPlaceholder" xml:space="preserve"><value>Keresés név vagy App ID alapján...</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Betöltés…</value></data>
+  <data name="Common_AppId" xml:space="preserve"><value>App ID: {0}</value></data>
+  <data name="Common_AppFallback" xml:space="preserve"><value>Alkalmazás {0}</value></data>
+  <data name="Manage_Title" xml:space="preserve"><value>Kezelés</value></data>
+  <data name="Manage_Refresh" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Manage_Filters" xml:space="preserve"><value>Szűrők</value></data>
+  <data name="Manage_Filter_Type" xml:space="preserve"><value>Típus</value></data>
+  <data name="Manage_Filter_Genre" xml:space="preserve"><value>Műfaj</value></data>
+  <data name="Manage_Filter_Year" xml:space="preserve"><value>Év</value></data>
+  <data name="Manage_Filter_Price" xml:space="preserve"><value>Ár</value></data>
+  <data name="Manage_Filter_Content" xml:space="preserve"><value>Tartalom</value></data>
+  <data name="Manage_Content_HideAdult" xml:space="preserve"><value>Felnőtt tartalom elrejtése (18+)</value></data>
+  <data name="Manage_Content_AdultOnly" xml:space="preserve"><value>Csak felnőtt</value></data>
+  <data name="Manage_Filter_SortBy" xml:space="preserve"><value>Rendezés</value></data>
+  <data name="Manage_ClearFilters" xml:space="preserve"><value>Szűrők törlése</value></data>
+  <data name="Manage_Select" xml:space="preserve"><value>Kijelölés</value></data>
+  <data name="Manage_DeleteThisLua" xml:space="preserve"><value>Lua törlése</value></data>
+  <data name="Manage_ResultsPerPage" xml:space="preserve"><value>Találat oldalanként</value></data>
+  <data name="Manage_Action_ViewDetails" xml:space="preserve"><value>Részletek megtekintése</value></data>
+  <data name="Manage_Action_Update" xml:space="preserve"><value>Frissítés / újraletöltés</value></data>
+  <data name="Manage_Action_OpenStore" xml:space="preserve"><value>Bolti oldal megnyitása</value></data>
+  <data name="Manage_Action_OpenInSteam" xml:space="preserve"><value>Megnyitás Steamben</value></data>
+  <data name="Manage_Action_Reveal" xml:space="preserve"><value>.lua megjelenítése</value></data>
+  <data name="Manage_Action_CopyAppId" xml:space="preserve"><value>App ID másolása</value></data>
+  <data name="Manage_Action_RemoveDrm" xml:space="preserve"><value>Steam DRM eltávolítása</value></data>
+  <data name="Manage_ActionsHeader" xml:space="preserve"><value>Műveletek</value></data>
+  <data name="Manage_Steamless_Confirm_Title" xml:space="preserve"><value>Eltávolítja a Steam DRM-et?</value></data>
+  <data name="Manage_Steamless_Confirm_Body" xml:space="preserve"><value>Ez lefuttatja a Steamlesst a játék futtatható fájlján a SteamStub DRM eltávolításához. Az eredeti .exe előbb .bak néven biztonsági mentésre kerül. Egyes játékoknál utána fájlellenőrzés lehet szükséges a Steamben. Folytatja?</value></data>
+  <data name="Manage_Steamless_Working" xml:space="preserve"><value>Steam DRM eltávolítása…</value></data>
+  <data name="Manage_Toast_Steamless_Done" xml:space="preserve"><value>{0} módosítva, {1} változatlan.</value></data>
+  <data name="Manage_Steamless_NoInstall" xml:space="preserve"><value>A játék mappája nem található — telepítve van?</value></data>
+  <data name="Manage_Steamless_Failed" xml:space="preserve"><value>A DRM nem távolítható el. {0}</value></data>
+  <data name="Manage_CopyAppIdTip" xml:space="preserve"><value>Kattints az App ID másolásához</value></data>
+  <data name="Manage_LoadingDepotInfo" xml:space="preserve"><value>Depóinformációk betöltése…</value></data>
+  <data name="Manage_MissingHint" xml:space="preserve"><value>A Steamen van, de a luádban nincs (gyakran cenzúrázott vagy feketelistás depók)</value></data>
+  <data name="Manage_UnknownHint" xml:space="preserve"><value>Hibás, ki nem adott vagy megosztott terjeszthető depók — általában nincs miért aggódni</value></data>
+  <data name="Manage_Clear" xml:space="preserve"><value>Törlés</value></data>
+  <data name="Manage_DeleteSelected" xml:space="preserve"><value>Kijelöltek törlése</value></data>
+  <data name="Manage_LoadingGames" xml:space="preserve"><value>Játékaid betöltése…</value></data>
+  <data name="Manage_Opt_Any" xml:space="preserve"><value>Bármely</value></data>
+  <data name="Manage_Opt_Free" xml:space="preserve"><value>Ingyenes</value></data>
+  <data name="Manage_Opt_Paid" xml:space="preserve"><value>Fizetős</value></data>
+  <data name="Manage_Sort_RecentlyAdded" xml:space="preserve"><value>Nemrég hozzáadott</value></data>
+  <data name="Manage_Sort_NameAZ" xml:space="preserve"><value>Név (A–Z)</value></data>
+  <data name="Manage_Sort_ReleaseNewest" xml:space="preserve"><value>Megjelenés dátuma (legújabb)</value></data>
+  <data name="Manage_Sort_Metacritic" xml:space="preserve"><value>Metacritic</value></data>
+  <data name="Manage_Sort_MostReviewed" xml:space="preserve"><value>Legtöbbet értékelt</value></data>
+  <data name="Manage_PageSize_All" xml:space="preserve"><value>Összes</value></data>
+  <data name="Manage_PageLabel" xml:space="preserve"><value>{0}. oldal a(z) {1}-ből</value></data>
+  <data name="Manage_SelectionLabel" xml:space="preserve"><value>{0} kijelölve</value></data>
+  <data name="Manage_FetchingDetails" xml:space="preserve"><value>Részletek lekérése {0} alkalmazáshoz</value></data>
+  <data name="Manage_Empty_NoMatch" xml:space="preserve"><value>Egyetlen játék sem felel meg a szűrőidnek.</value></data>
+  <data name="Manage_Empty_NoLuas" xml:space="preserve"><value>Még nem találhatók lua fájlok. Adj hozzá egy játékot a Hozzáadás fülön.</value></data>
+  <data name="Manage_Empty_NoSteam" xml:space="preserve"><value>A Steam helye nem található — add meg a Beállításokban.</value></data>
+  <data name="Manage_Toast_NotFound_Title" xml:space="preserve"><value>Nem található</value></data>
+  <data name="Manage_Toast_NotFound_Body" xml:space="preserve"><value>Ez a játék már nincs a könyvtáradban.</value></data>
+  <data name="Manage_Toast_Refreshed_Title" xml:space="preserve"><value>Könyvtár frissítve</value></data>
+  <data name="Manage_Toast_Refreshed_Body" xml:space="preserve"><value>{0} játék a fedélzeten.</value></data>
+  <data name="Manage_DepotError" xml:space="preserve"><value>Nem sikerült betölteni a depóinformációkat (offline vagy ismeretlen alkalmazás).</value></data>
+  <data name="Manage_Toggle_InLua" xml:space="preserve"><value>A luában</value></data>
+  <data name="Manage_Toggle_Missing" xml:space="preserve"><value>Hiányzó depók / DLC</value></data>
+  <data name="Manage_Toggle_Unknown" xml:space="preserve"><value>Ismeretlen dolgok</value></data>
+  <data name="Manage_Depot" xml:space="preserve"><value>Depó</value></data>
+  <data name="Manage_SharedDepot" xml:space="preserve"><value>Megosztott depó</value></data>
+  <data name="Manage_DlcName" xml:space="preserve"><value>DLC {0}</value></data>
+  <data name="Manage_Delete_Title" xml:space="preserve"><value>Lua fájl eltávolítása</value></data>
+  <data name="Manage_Delete_Body" xml:space="preserve"><value>Eltávolítod a(z) „{0}” (App ID {1}) elemet?
+
+Ez törli a .lua fájlját a Steam\config\stplug-in mappából.</value></data>
+  <data name="Manage_DeleteMany_Title" xml:space="preserve"><value>Lua fájlok eltávolítása</value></data>
+  <data name="Manage_DeleteMany_Body" xml:space="preserve"><value>Eltávolítasz {0} lua fájlt?
+
+Ez törli a .lua fájlokat a Steam\config\stplug-in mappából.</value></data>
+  <data name="Manage_RemoveFailed_Title" xml:space="preserve"><value>Az eltávolítás sikertelen</value></data>
+  <data name="Manage_RemoveFailed_File" xml:space="preserve"><value>A fájlt nem sikerült törölni:
+{0}</value></data>
+  <data name="Manage_RemoveFailed_Named" xml:space="preserve"><value>A(z) „{0}” nem törölhető:
+{1}</value></data>
+  <data name="Manage_RemoveFailed_Count" xml:space="preserve"><value>{0} fájlt nem sikerült törölni.</value></data>
+  <data name="Manage_RestartSteam_Title" xml:space="preserve"><value>Steam újraindítása</value></data>
+  <data name="Manage_RestartSteam_Failed" xml:space="preserve"><value>A Steam nem található vagy nem indítható el. Add meg a helyét a Beállításokban.</value></data>
+  <data name="Fixes_Title" xml:space="preserve"><value>Javítások</value></data>
+  <data name="Fixes_Loading" xml:space="preserve"><value>Javítások betöltése…</value></data>
+  <data name="Fixes_Build" xml:space="preserve"><value>Build {0}</value></data>
+  <data name="Fixes_Manifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="Fixes_Fix" xml:space="preserve"><value>Javítás</value></data>
+  <data name="Fixes_Count" xml:space="preserve"><value>{0} javítás</value></data>
+  <data name="Fixes_Err_Load" xml:space="preserve"><value>Nem sikerült betölteni a javításokat — ellenőrizd a kapcsolatot.</value></data>
+  <data name="Fixes_Empty_None" xml:space="preserve"><value>Még nincsenek elérhető javítások.</value></data>
+  <data name="Fixes_SignIn" xml:space="preserve"><value>Jelentkezz be Discorddal a javítások letöltéséhez.</value></data>
+  <data name="Fixes_SignInRequired" xml:space="preserve"><value>Bejelentkezés szükséges</value></data>
+  <data name="Fixes_Toast_DownloadFailed" xml:space="preserve"><value>Letöltés sikertelen</value></data>
+  <data name="Fixes_Toast_DownloadFailed_Body" xml:space="preserve"><value>Hiba történt — próbáld újra.</value></data>
+  <data name="Fixes_Toast_InstallFailed" xml:space="preserve"><value>Telepítés sikertelen</value></data>
+  <data name="Fixes_Toast_InstallFailed_Body" xml:space="preserve"><value>Nem sikerült telepíteni — zárd be a Steamet (vagy indítsd újra), és próbáld újra.</value></data>
+  <data name="Fixes_Toast_FixInstalled" xml:space="preserve"><value>Javítás telepítve</value></data>
+  <data name="Fixes_Toast_FixInstalled_Body" xml:space="preserve"><value>{0} manifest telepítve.</value></data>
+  <data name="Fixes_Toast_GameNotFound" xml:space="preserve"><value>Játék nem található</value></data>
+  <data name="Fixes_Toast_GameNotFound_Body" xml:space="preserve"><value>Először telepítsd a(z) {0} játékot a Steamre, majd alkalmazd a javítást.</value></data>
+  <data name="Fixes_Toast_PartiallyApplied" xml:space="preserve"><value>Javítás részben alkalmazva</value></data>
+  <data name="Fixes_Toast_PartiallyApplied_Body" xml:space="preserve"><value>{0} fájlt nem sikerült írni — zárd be a játékot, és próbáld újra.</value></data>
+  <data name="Fixes_Toast_FixApplied" xml:space="preserve"><value>Javítás alkalmazva</value></data>
+  <data name="Fixes_Toast_FixApplied_Body" xml:space="preserve"><value>A(z) {0} javítása kibontva a játék mappájába.</value></data>
+  <data name="Fixes_Toast_CouldntApply" xml:space="preserve"><value>A javítást nem sikerült alkalmazni</value></data>
+  <data name="Fixes_Toast_Refreshed_Title" xml:space="preserve"><value>Frissítve</value></data>
+  <data name="Fixes_Toast_Refreshed_Body" xml:space="preserve"><value>{0} játék fixekkel.</value></data>
+  <data name="Add_Title" xml:space="preserve"><value>Gyűjtsünk Luákat™!</value></data>
+  <data name="Add_Subtitle" xml:space="preserve"><value>Adj meg egy App ID-t, illessz be egy Steam-linket, vagy keress játéknév alapján</value></data>
+  <data name="Add_SearchPlaceholder" xml:space="preserve"><value>Adj meg egy App ID-t, vagy keress játékokat...</value></data>
+  <data name="Add_Featured_TopSellers" xml:space="preserve"><value>Toplista</value></data>
+  <data name="Add_Featured_NewReleases" xml:space="preserve"><value>Új megjelenések</value></data>
+  <data name="Add_Released" xml:space="preserve"><value>Megjelent: {0}</value></data>
+  <data name="Add_Fetch" xml:space="preserve"><value>Lekérés</value></data>
+  <data name="Add_Checking" xml:space="preserve"><value>Ellenőrzés…</value></data>
+  <data name="Add_Reveal" xml:space="preserve"><value>Megjelenítés</value></data>
+  <data name="Add_Supporter" xml:space="preserve"><value>Supporter</value></data>
+  <data name="Add_Unlimited" xml:space="preserve"><value>Korlátlan</value></data>
+  <data name="Add_RequiresOwnKey" xml:space="preserve"><value>A saját API-kulcsodat igényli</value></data>
+  <data name="Add_Discord" xml:space="preserve"><value>Discord</value></data>
+  <data name="Add_JoinDiscord" xml:space="preserve"><value>Csatlakozz ennek a forrásnak a Discordjához</value></data>
+  <data name="Add_Download" xml:space="preserve"><value>Letöltés</value></data>
+  <data name="Add_NeedsHubcapKey" xml:space="preserve"><value>Hubcap-kulcs szükséges</value></data>
+  <data name="Add_NeedsHubcapKey_Tip" xml:space="preserve"><value>Állítsd be a Hubcap API-kulcsodat a Beállításokban a forrás feloldásához</value></data>
+  <data name="Add_Depots" xml:space="preserve"><value>DEPÓK</value></data>
+  <data name="Add_Available" xml:space="preserve"><value>ELÉRHETŐ</value></data>
+  <data name="Add_Missing" xml:space="preserve"><value>HIÁNYZIK</value></data>
+  <data name="Add_NoKey" xml:space="preserve"><value>NINCS KULCS</value></data>
+  <data name="Add_DownloadLua" xml:space="preserve"><value>.lua letöltése</value></data>
+  <data name="Add_Generating" xml:space="preserve"><value>Generálás…</value></data>
+  <data name="Add_DlcHint" xml:space="preserve"><value>Tedd a .lua fájlt a steam\config\stplug-in mappába — győződj meg róla, hogy az alapjáték is hozzá van adva. Beleszámít a napi limitedbe (25/nap).</value></data>
+  <data name="Add_AlreadyHaveFiles" xml:space="preserve"><value>Már megvannak a fájlok?</value></data>
+  <data name="Add_SignIn_Dlc" xml:space="preserve"><value>Jelentkezz be Discorddal a DLC-feloldások megtekintéséhez.</value></data>
+  <data name="Add_SignIn_Download" xml:space="preserve"><value>Jelentkezz be Discorddal a letöltéshez.</value></data>
+  <data name="Add_Err_BaseGame" xml:space="preserve"><value>Nem sikerült meghatározni a DLC alapjátékát</value></data>
+  <data name="Add_Err_Generic" xml:space="preserve"><value>Hiba történt — ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
+  <data name="Add_Err_Download" xml:space="preserve"><value>Letöltés sikertelen — ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
+  <data name="Add_Confirm_Replace" xml:space="preserve"><value>Lecseréled a következőt: „{0}”?</value></data>
+  <data name="Add_Confirm_NoChanges" xml:space="preserve"><value>Nincs depó-/DLC-változás — ugyanaz a tartalom.</value></data>
+  <data name="Add_Status_Cancelled" xml:space="preserve"><value>Telepítés megszakítva — a meglévő fájlok változatlanok.</value></data>
+  <data name="Add_Status_InstallFailed" xml:space="preserve"><value>Nem sikerült telepíteni {0} fájlt — zárd be a Steamet (vagy használd a Steam újraindítása lehetőséget), és próbáld újra.</value></data>
+  <data name="Add_Status_AddedManifests" xml:space="preserve"><value>{0} hozzáadva: lua + {1} manifest.</value></data>
+  <data name="Add_Status_AddedFetch" xml:space="preserve"><value>{0} hozzáadva. A Steam letölti a manifesteket.</value></data>
+  <data name="Confirm_OpenSteamDb" xml:space="preserve"><value>Megnyitás a SteamDB-n</value></data>
+  <data name="Confirm_Shared" xml:space="preserve"><value>MEGOSZTOTT</value></data>
+  <data name="Confirm_ReviewChanges" xml:space="preserve"><value>Ez lecseréli a telepített luát. Tekintsd át, mi változik:</value></data>
+  <data name="Confirm_Adding" xml:space="preserve"><value>Hozzáadás ({0})</value></data>
+  <data name="Confirm_Removing" xml:space="preserve"><value>Eltávolítás ({0})</value></data>
+  <data name="Confirm_Skip" xml:space="preserve"><value>Kihagyás</value></data>
+  <data name="Confirm_Replace" xml:space="preserve"><value>Csere</value></data>
+  <data name="Settings_Section_Startup" xml:space="preserve"><value>INDÍTÁS</value></data>
+  <data name="Settings_StartWithWindows" xml:space="preserve"><value>Indítás a Windowsszal</value></data>
+  <data name="Settings_StartWithWindows_Hint" xml:space="preserve"><value>A BetterLuaTools automatikus indítása a Windows indulásakor.</value></data>
+  <data name="Settings_MinimizeToTray" xml:space="preserve"><value>Kicsinyítés a tálcára</value></data>
+  <data name="Settings_MinimizeToTray_Hint" xml:space="preserve"><value>Az ablak bezárásakor a BetterLuaTools maradjon futva a tálca értesítési területén, kilépés helyett. A visszaállításhoz kattintson duplán az ikonra.</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>BetterLuaTools megnyitása</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Kilépés</value></data>
+
+  <data name="Add_FastFetch" xml:space="preserve"><value>FastFetch™️</value></data>
+  <data name="Add_FastFetch_Hint" xml:space="preserve"><value>Automatikus letöltés az első elérhető forrásból</value></data>
+  <data name="Add_FastFetch_NoSource" xml:space="preserve"><value>Nem található elérhető forrás ehhez a játékhoz</value></data>
+  <data name="Add_FastFetch_Via" xml:space="preserve"><value>· innen: {0}</value></data>
+  <data name="Plugin_Title" xml:space="preserve"><value>BetterPlugin</value></data>
+  <data name="Plugin_Subtitle" xml:space="preserve"><value>A BetterPlugin Steam bővítmény! — Mostantól LuaLoader a Shittenium helyett</value></data>
+  <data name="Plugin_CardTitle" xml:space="preserve"><value>Állapot</value></data>
+  <data name="Plugin_Badge_UpdateAvailable" xml:space="preserve"><value>Frissítés érhető el</value></data>
+  <data name="Plugin_Row_InstalledVersion" xml:space="preserve"><value>Telepített verzió</value></data>
+  <data name="Plugin_Row_LatestVersion" xml:space="preserve"><value>Legújabb verzió</value></data>
+  <data name="Plugin_Row_Frontend" xml:space="preserve"><value>Frontend</value></data>
+  <data name="Plugin_Row_Loader" xml:space="preserve"><value>Betöltő (winmm.dll)</value></data>
+  <data name="Plugin_Millennium_Coexisting" xml:space="preserve"><value>Millennium észlelve — a BetterPlugin mellette fut. A telepítés letiltja e bővítmény Millennium-féle másolatát, hogy csak a LuaLoader injektáljon.</value></data>
+  <data name="Plugin_Footer" xml:space="preserve"><value>A LuaLoader a Steam mappájába települ. Ez az alkalmazás háttérként működik — ha a tálcáról bezárod, a bővítmény többé nem működik!</value></data>
+  <data name="Plugin_Btn_Install" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Plugin_Btn_Update" xml:space="preserve"><value>Frissítés</value></data>
+  <data name="Plugin_Btn_Reinstall" xml:space="preserve"><value>Újratelepítés</value></data>
+  <data name="Plugin_Btn_Uninstall" xml:space="preserve"><value>Eltávolítás</value></data>
+  <data name="Plugin_Btn_CheckForUpdates" xml:space="preserve"><value>Helyi telepítés ellenőrzése</value></data>
+  <data name="Plugin_Checking" xml:space="preserve"><value>Ellenőrzés…</value></data>
+  <data name="Plugin_Status_Installed" xml:space="preserve"><value>Telepítve</value></data>
+  <data name="Plugin_Status_NotInstalled" xml:space="preserve"><value>Nincs telepítve</value></data>
+  <data name="Plugin_Status_UpToDate" xml:space="preserve"><value>Naprakész</value></data>
+  <data name="Plugin_Status_OutOfDate" xml:space="preserve"><value>Elavult</value></data>
+  <data name="Plugin_Version_Unknown" xml:space="preserve"><value>ismeretlen</value></data>
+  <data name="Plugin_Version_Offline" xml:space="preserve"><value>offline</value></data>
+  <data name="Plugin_Status_OfflineCheck" xml:space="preserve"><value>A GitHub nem érhető el a frissítések ellenőrzéséhez.</value></data>
+  <data name="Plugin_Status_AutoPort" xml:space="preserve"><value>A böngészőhíd automatikusan szabad portot választ. Szükség esetén a Steam újraindul, ha már nem fut játék.</value></data>
+  <data name="Plugin_Confirm_RestartBody" xml:space="preserve"><value>Ez bezárja és újraindítja a Steamet a betöltő alkalmazásához. Folytatja?</value></data>
+  <data name="Plugin_Confirm_RestartCaption" xml:space="preserve"><value>Steam újraindítása</value></data>
+  <data name="Plugin_Toast_Title" xml:space="preserve"><value>Bővítmény</value></data>
+  <data name="Plugin_Toast_Installed" xml:space="preserve"><value>A bővítmény telepítve. A Steam újraindul a betöltéséhez.</value></data>
+  <data name="Plugin_Toast_InstallFailed" xml:space="preserve"><value>A telepítés sikertelen: {0}</value></data>
+  <data name="Plugin_Toast_Removed" xml:space="preserve"><value>A bővítmény eltávolítva. A Steam újraindul.</value></data>
+  <data name="Plugin_Toast_UninstallFailed" xml:space="preserve"><value>Az eltávolítás sikertelen: {0}</value></data>
+  <data name="Plugin_Toast_UpdateAvailable" xml:space="preserve"><value>Elérhető egy frissítés.</value></data>
+  <data name="Plugin_Toast_UpToDate" xml:space="preserve"><value>Naprakész vagy.</value></data>
+  <data name="Plugin_Err_SteamNotFound" xml:space="preserve"><value>A Steam telepítése nem található.</value></data>
+  <data name="Plugin_Err_GithubUnreachable" xml:space="preserve"><value>A GitHub nem érhető el a legújabb kiadás letöltéséhez.</value></data>
+  <data name="Plugin_Err_MissingAssets" xml:space="preserve"><value>A(z) {0} kiadásból hiányzik: {1} vagy {2}.</value></data>
+  <data name="Plugin_Err_VerifyFailed" xml:space="preserve"><value>A(z) {0} hash-ellenőrzése sikertelen.</value></data>
+  <data name="Plugin_Err_NoLuatoolsJs" xml:space="preserve"><value>A plugin.zip nem tartalmazta a public/luatools.js fájlt.</value></data>
+  <data name="Plugin_About_Header" xml:space="preserve"><value>Fő funkciók</value></data>
+  <data name="Plugin_Feature_StoreButton" xml:space="preserve"><value>„Add via LuaTools” gombot ad a Steam áruház oldalaihoz</value></data>
+  <data name="Plugin_Feature_AutoUpdate" xml:space="preserve"><value>A LuaTools frissítései le vannak tiltva. Az új verziókat a BetterLuaTools Setup segítségével telepítsd.</value></data>
+  <data name="Plugin_Feature_Millennium" xml:space="preserve"><value>Millenniummal és anélkül is működik</value></data>
+  <data name="Drop_LinkHint" xml:space="preserve"><value>…vagy húzz ide egy SteamDB / Steam áruház hivatkozást a játék hozzáadásához.</value></data>
+  <data name="Manage_Action_ManageBuild" xml:space="preserve"><value>Tárolók kezelése</value></data>
+  <data name="Manage_AboutHeader" xml:space="preserve"><value>Névjegy</value></data>
+  <data name="Manage_Info_Developer" xml:space="preserve"><value>Fejlesztő</value></data>
+  <data name="Manage_Info_Publisher" xml:space="preserve"><value>Kiadó</value></data>
+  <data name="Nav_Builds" xml:space="preserve"><value>Tárolók</value></data>
+  <data name="Builds_Title" xml:space="preserve"><value>Tárolók</value></data>
+  <data name="Builds_Subtitle" xml:space="preserve"><value>Tarts meg egy játék lua fájljából több változatot, és válaszd ki, melyiket használja a Steam.</value></data>
+  <data name="Builds_NoSelection" xml:space="preserve"><value>Válassz egy játékot a bal oldalon az előbeállításai megtekintéséhez.</value></data>
+  <data name="Builds_ActiveBuild" xml:space="preserve"><value>Aktív előbeállítás</value></data>
+  <data name="Builds_Active" xml:space="preserve"><value>AKTÍV</value></data>
+  <data name="Builds_Variant_Default" xml:space="preserve"><value>Alapértelmezett</value></data>
+  <data name="Builds_Variant_Build" xml:space="preserve"><value>{0}. változat</value></data>
+  <data name="Builds_Variant_Preset" xml:space="preserve"><value>Mentve · {0}</value></data>
+  <data name="Builds_Pinned" xml:space="preserve"><value>Rögzítve</value></data>
+  <data name="Builds_AutoUpdating" xml:space="preserve"><value>Automatikus frissítés</value></data>
+  <data name="Builds_LatestBuild" xml:space="preserve"><value>Legújabb változat a Steamen: {0}</value></data>
+  <data name="Builds_Manifest" xml:space="preserve"><value>manifeszt {0}</value></data>
+  <data name="Builds_ManifestLatest" xml:space="preserve"><value>a legújabb: {0}</value></data>
+  <data name="Builds_PinDisabled" xml:space="preserve"><value>rögzítés kikapcsolva (automatikus frissítés)</value></data>
+  <data name="Builds_Meta_Depots" xml:space="preserve"><value>{0} tároló · {1} DLC</value></data>
+  <data name="Builds_Meta_Unsaved" xml:space="preserve"><value>nincs mentve</value></data>
+  <data name="Builds_Source" xml:space="preserve"><value>innen: {0}</value></data>
+  <data name="Builds_Action_Apply" xml:space="preserve"><value>Alkalmaz</value></data>
+  <data name="Builds_Action_Rename" xml:space="preserve"><value>Átnevezés</value></data>
+  <data name="Builds_Action_Edit" xml:space="preserve"><value>Szerkesztés</value></data>
+  <data name="Builds_Action_Delete" xml:space="preserve"><value>Törlés</value></data>
+  <data name="Builds_Action_Save" xml:space="preserve"><value>Mentés</value></data>
+  <data name="Builds_Action_SaveAsPreset" xml:space="preserve"><value>Mentés előbeállításként</value></data>
+  <data name="Builds_Action_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Builds_RenamePlaceholder" xml:space="preserve"><value>Nevezd el ezt az előbeállítást…</value></data>
+  <data name="Builds_Editor_Title" xml:space="preserve"><value>A Steam által használt lua szerkesztése</value></data>
+  <data name="Builds_Delete_Title" xml:space="preserve"><value>Törlöd ezt az előbeállítást?</value></data>
+  <data name="Builds_Delete_Body" xml:space="preserve"><value>A(z) „{0}” eltávolításra kerül a mentett előbeállításaid közül. Ez magára a játékra nincs hatással.</value></data>
+  <data name="Builds_Delete_ActiveTip" xml:space="preserve"><value>A jelenleg használt előbeállítás nem törölhető.</value></data>
+  <data name="Builds_Apply_Done" xml:space="preserve"><value>Most a(z) „{0}” van használatban.</value></data>
+  <data name="Builds_Apply_Failed" xml:space="preserve"><value>Nem sikerült előbeállítást váltani — a lua fájl használatban lehet.</value></data>
+  <data name="Builds_Save_Done" xml:space="preserve"><value>Mentve.</value></data>
+  <data name="Builds_Save_Failed" xml:space="preserve"><value>Nem sikerült menteni — a lua fájl használatban lehet.</value></data>
+  <data name="Builds_Preset_Saved" xml:space="preserve"><value>Mentve előbeállításként.</value></data>
+  <data name="Builds_Action_SaveTo" xml:space="preserve"><value>Mentés ide: „{0}”</value></data>
+  <data name="Builds_Action_SaveAsNew" xml:space="preserve"><value>Mentés újként</value></data>
+  <data name="Builds_Save_Updated" xml:space="preserve"><value>A(z) „{0}” frissítve.</value></data>
+  <data name="Builds_Depot_Lock" xml:space="preserve"><value>Zárolás</value></data>
+  <data name="Builds_Depot_LockTip" xml:space="preserve"><value>Zárolva: ez a tároló a fenti manifeszten marad. Feloldva: a Steam a legújabb verzióra frissíti. (Ki- vagy bekommentezi a setManifestid sort.)</value></data>
+  <data name="Builds_Depot_EnableTip" xml:space="preserve"><value>Be: a tároló visszafejtő kulcsa érvényes. Ki: a tároló egyáltalán nem oldódik fel. (Ki- vagy bekommentezi az addappid sort.)</value></data>
+  <data name="Builds_Depot_Search" xml:space="preserve"><value>Tárolók keresése név, azonosító vagy típus szerint…</value></data>
+  <data name="Builds_Depot_NoMatch" xml:space="preserve"><value>Egy tároló sem felel meg a keresésnek.</value></data>
+  <data name="Builds_Depot_InactiveNote" xml:space="preserve"><value>Olyan előbeállítást szerkesztesz, amely nincs alkalmazva — a módosítások közvetlenül abba mentődnek, és a Steam továbbra is az alkalmazott előbeállítást használja, amíg rá nem kattintasz az Alkalmaz gombra.</value></data>
+  <data name="Manage_Action_LaunchOptions" xml:space="preserve"><value>Indítási beállítások…</value></data>
+  <data name="Launch_Title" xml:space="preserve"><value>Indítási beállítások</value></data>
+  <data name="Launch_Loading" xml:space="preserve"><value>A Steam alkalmazás-gyorsítótárának olvasása…</value></data>
+  <data name="Launch_NotFound" xml:space="preserve"><value>A Steamnek még nincsenek gyorsítótárazott adatai erről a játékról. Indítsd el egyszer a Steamet, majd próbáld újra.</value></data>
+  <data name="Launch_UnsupportedFormat" xml:space="preserve"><value>A Steam alkalmazás-gyorsítótára olyan formátumú, amelyet ez a verzió nem ismer ({0}). Frissítsd a BetterLuaToolsot.</value></data>
+  <data name="Launch_ReadFailed" xml:space="preserve"><value>Nem sikerült olvasni a Steam alkalmazás-gyorsítótárát. {0}</value></data>
+  <data name="Launch_ExecutableRequired" xml:space="preserve"><value>Minden indítási beállításhoz kell egy futtatható fájl.</value></data>
+  <data name="Launch_Add" xml:space="preserve"><value>Hozzáadás</value></data>
+  <data name="Launch_Delete" xml:space="preserve"><value>Törlés</value></data>
+  <data name="Launch_Field_Executable" xml:space="preserve"><value>Futtatható fájl</value></data>
+  <data name="Launch_Field_Arguments" xml:space="preserve"><value>Argumentumok</value></data>
+  <data name="Launch_Field_WorkingDir" xml:space="preserve"><value>Munkakönyvtár</value></data>
+  <data name="Launch_Field_Description" xml:space="preserve"><value>Címke (a Steam játékmenüjében jelenik meg)</value></data>
+  <data name="Launch_Field_Os" xml:space="preserve"><value>Operációs rendszer</value></data>
+  <data name="Launch_Field_Type" xml:space="preserve"><value>Típus</value></data>
+  <data name="Launch_Field_BetaKey" xml:space="preserve"><value>Csak ezen az ágon</value></data>
+  <data name="Launch_Field_BetaKey_Tip" xml:space="preserve"><value>Annak az ágnak a neve, amelyre ez a beállítás korlátozódik — például beta, default, development. Hagyd üresen, hogy minden ágon megjelenjen.</value></data>
+  <data name="Launch_Field_OwnsDlc" xml:space="preserve"><value>Csak a DLC birtokában (App ID)</value></data>
+  <data name="Launch_InstallPath" xml:space="preserve"><value>Telepítési útvonal: {0}</value></data>
+  <data name="Launch_SteamRestartNote" xml:space="preserve"><value>A módosítások alkalmazása bezárja és újra megnyitja a Steamet.</value></data>
+  <data name="Launch_Restore" xml:space="preserve"><value>Eredeti visszaállítása</value></data>
+  <data name="Launch_Restore_Tip" xml:space="preserve"><value>Visszaállítja azokat az indítási beállításokat, amelyekkel a Steam érkezett, mielőtt a BetterLuaTools módosította volna őket.</value></data>
+  <data name="Launch_Restore_Title" xml:space="preserve"><value>Visszaállítod az eredeti indítási beállításokat?</value></data>
+  <data name="Launch_Restore_Body" xml:space="preserve"><value>Ez visszaállítja az indítási beállításokat úgy, ahogy a Steamben voltak, és elveti a módosításaidat. A Steam bezárul, majd újra megnyílik. Folytatod?</value></data>
+  <data name="Launch_NothingToRestore" xml:space="preserve"><value>Ez a játék nem lett módosítva, így nincs mit visszaállítani.</value></data>
+  <data name="Launch_ApplyNow_Title" xml:space="preserve"><value>Alkalmazod most a Steamre?</value></data>
+  <data name="Launch_ApplyNow_Body" xml:space="preserve"><value>A módosításaid mentve vannak. A Steambe íráshoz be kell zárni és újra megnyitni a Steamet — megtegyük most? Válaszd a Mégse lehetőséget, ha később szeretnéd alkalmazni.</value></data>
+  <data name="Launch_Staged" xml:space="preserve"><value>Mentve. Alkalmazd ebből az ablakból, amikor újra tudod indítani a Steamet.</value></data>
+  <data name="Launch_Applied" xml:space="preserve"><value>Az indítási beállítások alkalmazva.</value></data>
+  <data name="Launch_Applied_Restarted" xml:space="preserve"><value>Az indítási beállítások alkalmazva. A Steam újraindult.</value></data>
+  <data name="Launch_ApplyFailed" xml:space="preserve"><value>Nem sikerült alkalmazni az indítási beállításokat. {0}</value></data>
+  <data name="Launch_Drift_Title" xml:space="preserve"><value>Az indítási beállítások visszaálltak</value></data>
+  <data name="Launch_Drift_Body" xml:space="preserve"><value>A Steam felülírta az indítási beállításaidat {0} játéknál. Az ismételt alkalmazás bezárja és újra megnyitja a Steamet.</value></data>
+  <data name="Launch_Drift_Action" xml:space="preserve"><value>Alkalmazás újra</value></data>
+  <data name="Err_SteamNotFound" xml:space="preserve"><value>A Steam helye nem található. Állítsd be a Beállításokban.</value></data>
+  <data name="Err_GithubUnreachable" xml:space="preserve"><value>Nem sikerült elérni a GitHubot. Ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
+  <data name="Err_UpdateServerUnreachable" xml:space="preserve"><value>Nem sikerült elérni a frissítési kiszolgálót. Ellenőrizd a kapcsolatot, és próbáld újra.</value></data>
+  <data name="Err_Cancelled" xml:space="preserve"><value>Megszakítva.</value></data>
+  <data name="Err_CancelledByUser" xml:space="preserve"><value>A felhasználó megszakította</value></data>
+  <data name="Err_ReleaseMissingDownload" xml:space="preserve"><value>A kiadásból hiányzik a várt letöltés.</value></data>
+  <data name="Err_ReleaseMissingFile" xml:space="preserve"><value>A kiadásból hiányzik: {0}.</value></data>
+  <data name="Err_VerifyFailed" xml:space="preserve"><value>A letöltés nem ment át az ellenőrzésen (sha256 eltérés).</value></data>
+  <data name="Err_VerifyFailedFile" xml:space="preserve"><value>{0} nem ment át az ellenőrzésen (sha256 eltérés).</value></data>
+  <data name="Err_DownloadMissingFiles" xml:space="preserve"><value>A letöltésből hiányzik: {0}.</value></data>
+  <data name="Err_WriteFailedCount" xml:space="preserve"><value>Nem sikerült {0} fájlt írni. Zárd be a Steamet, és próbáld újra.</value></data>
+  <data name="Err_WriteFailedFile" xml:space="preserve"><value>Nem sikerült írni: {0}. Zárd be a Steamet, és próbáld újra.</value></data>
+  <data name="Err_OpenDownloadFailed" xml:space="preserve"><value>Nem sikerült megnyitni a letöltést: {0}</value></data>
+  <data name="Err_NoSourceAvailable" xml:space="preserve"><value>Ehhez a játékhoz nincs elérhető forrás.</value></data>
+  <data name="Auth_Err_Timeout" xml:space="preserve"><value>A bejelentkezés időtúllépés miatt megszakadt. A böngésző nem válaszolt.</value></data>
+  <data name="Auth_Err_TokenExchangeFailed" xml:space="preserve"><value>A tokencsere sikertelen ({0}): {1}</value></data>
+  <data name="Auth_Err_TokenExchangeEmpty" xml:space="preserve"><value>A tokencsere üres munkamenetet adott vissza.</value></data>
+  <data name="Auth_Err_NotSignedIn" xml:space="preserve"><value>Nem vagy bejelentkezve.</value></data>
+  <data name="Auth_Err_RefreshFailed" xml:space="preserve"><value>A munkamenet frissítése sikertelen ({0}).</value></data>
+  <data name="Auth_Err_RefreshEmpty" xml:space="preserve"><value>A munkamenet frissítése üres munkamenetet adott vissza.</value></data>
+  <data name="Api_Err_EmptyDownloadLink" xml:space="preserve"><value>A letöltési hivatkozás üres volt. Próbáld újra.</value></data>
+  <data name="Api_Err_DownloadFailed" xml:space="preserve"><value>A letöltés sikertelen ({0}).</value></data>
+  <data name="Api_Err_RequestFailed" xml:space="preserve"><value>A kérés sikertelen ({0})</value></data>
+  <data name="Api_Err_SessionExpired" xml:space="preserve"><value>A munkamenet lejárt. Jelentkezz be újra.</value></data>
+  <data name="Hubcap_Err_InvalidKey" xml:space="preserve"><value>A Hubcap-kulcsod érvénytelen vagy lejárt.</value></data>
+  <data name="Hubcap_Err_LimitReached" xml:space="preserve"><value>Elérted a napi Hubcap-korlátot.</value></data>
+  <data name="Hubcap_Err_NoManifest" xml:space="preserve"><value>Ehhez az alkalmazáshoz nincs Hubcap-manifeszt.</value></data>
+  <data name="Hubcap_Err_DownloadFailed" xml:space="preserve"><value>A Hubcap-letöltés sikertelen ({0}).</value></data>
+  <data name="Nav_Downloads" xml:space="preserve"><value>Letöltések</value></data>
+  <data name="Downloads_Title" xml:space="preserve"><value>Letöltések</value></data>
+  <data name="Downloads_Empty" xml:space="preserve"><value>Most nincs letöltés. Gyerünk, tölts le valamit!</value></data>
+  <data name="Downloads_Section_Active" xml:space="preserve"><value>Várólista</value></data>
+  <data name="Downloads_Section_History" xml:space="preserve"><value>Előzmények</value></data>
+  <data name="Downloads_Status_Queued" xml:space="preserve"><value>Várólistán</value></data>
+  <data name="Downloads_Status_Downloading" xml:space="preserve"><value>Letöltés</value></data>
+  <data name="Downloads_Status_AwaitingConfirm" xml:space="preserve"><value>Rád vár</value></data>
+  <data name="Downloads_Status_Installing" xml:space="preserve"><value>Telepítés</value></data>
+  <data name="Downloads_Status_Completed" xml:space="preserve"><value>Kész</value></data>
+  <data name="Downloads_Status_Failed" xml:space="preserve"><value>Sikertelen</value></data>
+  <data name="Downloads_Status_Cancelled" xml:space="preserve"><value>Megszakítva</value></data>
+  <data name="Downloads_Action_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Downloads_Action_Retry" xml:space="preserve"><value>Újra</value></data>
+  <data name="Downloads_Action_Remove" xml:space="preserve"><value>Eltávolítás</value></data>
+  <data name="Downloads_Action_MoveUp" xml:space="preserve"><value>Fel</value></data>
+  <data name="Downloads_Action_MoveDown" xml:space="preserve"><value>Le</value></data>
+  <data name="Downloads_Action_ClearHistory" xml:space="preserve"><value>Előzmények törlése</value></data>
+  <data name="Downloads_Action_Review" xml:space="preserve"><value>Megnézem</value></data>
+  <data name="Downloads_Of" xml:space="preserve"><value>{0} / {1}</value></data>
+  <data name="Downloads_Eta" xml:space="preserve"><value>{0} van hátra</value></data>
+  <data name="Downloads_ActionRequired" xml:space="preserve"><value>Beavatkozás szükséges</value></data>
+  <data name="Downloads_Err_Interrupted" xml:space="preserve"><value>Megszakadt az alkalmazás bezárásakor.</value></data>
+  <data name="Downloads_Kind_Dlc" xml:space="preserve"><value>DLC-feloldás</value></data>
+  <data name="Fixes_NotInstalled_Hint" xml:space="preserve"><value>Előbb telepítsd a játékot a fix alkalmazásához.</value></data>
+  <data name="Downloads_Status_Paused" xml:space="preserve"><value>Szüneteltetve</value></data>
+  <data name="Downloads_Status_Verifying" xml:space="preserve"><value>Ellenőrzés…</value></data>
+  <data name="Downloads_Action_Pause" xml:space="preserve"><value>Szünet</value></data>
+  <data name="Downloads_Action_Resume" xml:space="preserve"><value>Folytatás</value></data>
+  <data name="Downloads_Kind_Depot" xml:space="preserve"><value>Depot-fájlok</value></data>
+  <data name="Downloads_Depots_Progress" xml:space="preserve"><value>Depotok · {0} / {1}</value></data>
+  <data name="Depot_Err_Tool" xml:space="preserve"><value>A depot-letöltő nem szerezhető be.</value></data>
+  <data name="Depot_Err_NoKeys" xml:space="preserve"><value>Nem található visszafejtési kulcs ehhez a játékhoz.</value></data>
+  <data name="Depot_Err_Failed" xml:space="preserve"><value>A(z) {0} depot hibára futott: {1}</value></data>
+  <data name="Depot_Status_Done" xml:space="preserve"><value>{0} depot letöltve ide: {1}.</value></data>
+  <data name="Builds_Action_Download" xml:space="preserve"><value>Letöltés</value></data>
+  <data name="Builds_Select_Title" xml:space="preserve"><value>Válaszd ki a letöltendő depotokat</value></data>
+  <data name="Builds_Select_Confirm" xml:space="preserve"><value>{0} depot letöltése ({1})</value></data>
+  <data name="Builds_Select_NoManifest" xml:space="preserve"><value>Ez a depot nem ad meg letölthető verziót.</value></data>
+  <data name="Builds_Select_All" xml:space="preserve"><value>Összes kijelölése</value></data>
+  <data name="Builds_Select_None" xml:space="preserve"><value>Nincs kiválasztott depot</value></data>
+  <data name="Builds_Select_ChooseFolder" xml:space="preserve"><value>Válaszd ki, hova mentsük a depot-fájlokat</value></data>
+  <data name="Depot_Err_NoSpace" xml:space="preserve"><value>Nincs elég lemezterület: {0} kellene, csak {1} szabad.</value></data>
+  <data name="Builds_Select_SaveTo" xml:space="preserve"><value>Mentés ide</value></data>
+  <data name="Builds_Select_Space" xml:space="preserve"><value>{0} kell · {1} szabad itt: {2}</value></data>
+  <data name="Builds_Select_SignIn" xml:space="preserve"><value>Jelentkezz be a depot letöltéséhez.</value></data>
+  <data name="Depot_Err_SignIn" xml:space="preserve"><value>Jelentkezz be a depotok letöltéséhez.</value></data>
+  <data name="Downloads_Depot_FetchingManifest" xml:space="preserve"><value>manifest letöltése</value></data>
+  <data name="Depot_Err_NoManifest" xml:space="preserve"><value>Nem sikerült megszerezni a depot manifestjét.</value></data>
+  <data name="Downloads_Depots_Preparing" xml:space="preserve"><value>Előkészítés · {0} / {1}</value></data>
+  <data name="Downloads_Depots_GettingTool" xml:space="preserve"><value>Letöltő beszerzése</value></data>
+  <data name="Downloads_Kind_Tool" xml:space="preserve"><value>Eszköz</value></data>
+  <data name="Downloads_SteamAutoCrack" xml:space="preserve"><value>SteamAutoCrack</value></data>
+  <data name="Downloads_SAC_GettingRuntime" xml:space="preserve"><value>.NET futtatókörnyezet ellenőrzése</value></data>
+  <data name="Downloads_SAC_GettingTool" xml:space="preserve"><value>SteamAutoCrack beszerzése</value></data>
+  <data name="Downloads_SAC_Launched" xml:space="preserve"><value>A SteamAutoCrack megnyílt.</value></data>
+  <data name="Downloads_SAC_Err_Runtime" xml:space="preserve"><value>Nem sikerült telepíteni a SteamAutoCrackhez szükséges .NET futtatókörnyezetet.</value></data>
+  <data name="Downloads_SAC_Err_Restart" xml:space="preserve"><value>A .NET futtatókörnyezet települt, de a Windows újraindítása szükséges a SteamAutoCrack futtatásához.</value></data>
+  <data name="Downloads_SAC_Err_Tool" xml:space="preserve"><value>Nem sikerült letölteni a SteamAutoCracket.</value></data>
+  <data name="Downloads_SAC_Err_Launch" xml:space="preserve"><value>Nem sikerült elindítani a SteamAutoCracket.</value></data>
+  <data name="Downloads_SAC_Updated" xml:space="preserve"><value>A SteamAutoCrack frissült.</value></data>
+  <data name="Downloads_Depot_PreAllocating" xml:space="preserve"><value>fájlok lefoglalása</value></data>
+  <data name="Downloads_Depot_Validating" xml:space="preserve"><value>meglévő fájlok ellenőrzése</value></data>
+  <data name="Depot_Cancel_Title" xml:space="preserve"><value>Letöltés megszakítása</value></data>
+  <data name="Depot_Cancel_Body" xml:space="preserve"><value>Már {0} lett kiírva ide:
+{1}
+
+Igen - leállítás és a fájlok törlése
+Nem - leállítás, de a fájlok megtartása
+Mégse - letöltés folytatása</value></data>
+  <data name="Depot_Cancel_DeleteFailed" xml:space="preserve"><value>A letöltött fájlokat nem sikerült törölni. Továbbra is itt vannak: {0}.</value></data>
+  <data name="Common_CopyAppId" xml:space="preserve"><value>App ID másolása</value></data>
+  <data name="Common_ShowInFolder" xml:space="preserve"><value>Megjelenítés a mappában</value></data>
+  <data name="Err_ClipboardBusy" xml:space="preserve"><value>Nem sikerült a másolás — egy másik alkalmazás használja a vágólapot.</value></data>
+  <data name="Err_PathMissing" xml:space="preserve"><value>A(z) {0} nem nyitható meg — lehet, hogy áthelyezték vagy törölték.</value></data>
+  <data name="Builds_Select_NoKey" xml:space="preserve"><value>A Lua nem tartalmaz visszafejtő kulcsot ehhez a depot-hoz.</value></data>
+  <data name="Depot_Err_BadKey" xml:space="preserve"><value>A(z) {0} depot visszafejtő kulcsa hibás.</value></data>
+  <data name="Depot_Err_NoKeyFor" xml:space="preserve"><value>A Lua nem tartalmaz visszafejtő kulcsot a(z) {0} depot-hoz.</value></data>
+  <data name="Builds_Select_SharedHint" xml:space="preserve"><value>Megosztott futtatókörnyezet — általában már telepítve van. Jelölje be, ha mégis letöltené.</value></data>
+  <data name="Downloads_ClearHistory_Confirm" xml:space="preserve"><value>Eltávolítja mind a(z) {0} bejegyzést a letöltési előzményekből? A letöltött fájlokat ez nem érinti.</value></data>
+  <data name="Fixes_Applied_Hint" xml:space="preserve"><value>Ez a javítás már alkalmazva van. Vond vissza, ha másikat szeretnél telepíteni.</value></data>
+  <data name="Fixes_MyGames" xml:space="preserve"><value>Saját játékok</value></data>
+  <data name="Fixes_MyGames_Count" xml:space="preserve"><value>{0} játékodhoz van javítás. A többiért görgesd a listát.</value></data>
+  <data name="Fixes_MyGames_NotInstalled" xml:space="preserve"><value>Még nincs hozzáadott lua. Adj hozzá (vagy telepíts) egy játékot, hogy itt megjelenjen.</value></data>
+  <data name="Fixes_Revert" xml:space="preserve"><value>Visszavonás</value></data>
+  <data name="Fixes_Revert_Cancel" xml:space="preserve"><value>Mégse</value></data>
+  <data name="Fixes_Revert_Confirm_Body" xml:space="preserve"><value>Visszavonod a(z) „{0}” javítást? A módosított fájlok visszaállnak a biztonsági másolatból, a javítás által hozzáadott fájlok pedig törlődnek.</value></data>
+  <data name="Fixes_Revert_Confirm_Title" xml:space="preserve"><value>Visszavonod a(z) {0} javítását?</value></data>
+  <data name="Fixes_Revert_Done" xml:space="preserve"><value>Javítás visszavonva</value></data>
+  <data name="Fixes_Revert_Done_Body" xml:space="preserve"><value>{0} visszaállítva, {1} hozzáadott fájl eltávolítva.</value></data>
+  <data name="Fixes_Revert_Failed" xml:space="preserve"><value>A javítást nem sikerült visszavonni</value></data>
+  <data name="Fixes_Revert_NoRecord" xml:space="preserve"><value>Nincs nyoma annak, hogy ezt a javítást alkalmazták volna. Lehet, hogy már visszavonták.</value></data>
+  <data name="Fixes_Revert_Conflict" xml:space="preserve"><value>A javítás nem vonható vissza biztonságosan</value></data>
+  <data name="Fixes_Revert_Conflict_Body" xml:space="preserve"><value>A(z) {0} megváltozott a javítás alkalmazása óta, ezért a visszaállítás felülírná ezeket a módosításokat. Ha másik javítást is alkalmaztál rá, előbb azt vond vissza. {1} fájl érintett.</value></data>
+  <data name="Fixes_Revert_Partial" xml:space="preserve"><value>A javítás részben lett visszavonva</value></data>
+  <data name="Fixes_Revert_Partial_Body" xml:space="preserve"><value>{0} fájlt nem sikerült visszaállítani. Zárd be a játékot, és próbáld újra.</value></data>
+  <data name="Guest_Continue" xml:space="preserve"><value>Folytatás vendégként</value></data>
+  <data name="Guest_Name" xml:space="preserve"><value>Vendég neve</value></data>
+  <data name="Guest_Session" xml:space="preserve"><value>Helyi vendégmunkamenet</value></data>
+  <data name="Guest_LocalHint" xml:space="preserve"><value>A helyi funkciók offline működnek. A védett letöltésekhez fiók szükséges.</value></data>
+  <data name="Connection_Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Connection_Available" xml:space="preserve"><value>Hálózat elérhető (szerver nincs ellenőrizve)</value></data>
+  <data name="Connection_Unavailable" xml:space="preserve"><value>A hitelesítési szolgáltatás nem érhető el</value></data>
+  <data name="Auth_Err_Connection" xml:space="preserve"><value>Sikertelen kapcsolat. Folytathatja vendégként.</value></data>
+  <data name="Auth_Err_Server" xml:space="preserve"><value>Szerverhiba (HTTP {0}). Folytathatja vendégként.</value></data>
+  <data name="Auth_Err_Flow" xml:space="preserve"><value>A bejelentkezés nem indítható. Próbálja később vagy folytassa vendégként.</value></data>
+  <data name="Guest_AddHint" xml:space="preserve"><value>Vendégként helyi fájlokat adhat hozzá, vagy használhatja saját Hubcap API-kulcsát a Beállításokban.</value></data>
+  <data name="Guest_AppIdRequired" xml:space="preserve"><value>Előbb adjon meg egy AppID-t vagy SteamDB-játékhivatkozást.</value></data>
+  <data name="Walftech_Get" xml:space="preserve"><value>Letöltés FastLuakel</value></data>
+  <data name="Walftech_ClientHint" xml:space="preserve"><value>Létrehozás és letöltés a háttérben. A ZIP sikeres telepítés után törlődik.</value></data>
+  <data name="Walftech_RuntimeRequired" xml:space="preserve"><value>WebView2 could not be installed or started. Check your connection and system installation permissions, then retry.</value></data>
+  <data name="Walftech_InvalidPackage" xml:space="preserve"><value>A ZIP érvénytelen vagy másik AppID-hez tartozik. Semmi nem lett telepítve.</value></data>
+  <data name="Walftech_Installed" xml:space="preserve"><value>A telepítés kész. A ZIP törölve lett.</value></data>
+  <data name="Walftech_VerificationRequired" xml:space="preserve"><value>A webhely nem tudta befejezni a háttérkérést. Ellenőrzésre lehet szükség, vagy a fájl nem érhető el.</value></data>
+  <data name="Plugin_AddBetterSteamTools" xml:space="preserve"><value>Hozzáadás BetterPlugin segítségével</value></data>
+  <data name="Walftech_DownloadBlocked" xml:space="preserve"><value>Walftech refused the download because it detected an ad blocker. Nothing was installed.</value></data>
+  <data name="Walftech_RuntimeInstalling" xml:space="preserve"><value>WebView2 is missing. Installing the Microsoft web runtime automatically; the download will continue afterwards…</value></data>
+  <data name="Walftech_Queued" xml:space="preserve"><value>Waiting for the previous download to finish…</value></data>
+  <data name="Walftech_Generating" xml:space="preserve"><value>The provider is preparing the files… {0}s</value></data>
+  <data name="Walftech_TimedOut" xml:space="preserve"><value>The provider timed out. Please try again later.</value></data>
+  <data name="Walftech_Unavailable" xml:space="preserve"><value>This game is currently unavailable from the provider. Nothing was installed.</value></data>
+  <data name="Plugin_NoPackage" xml:space="preserve"><value>No source supplied a usable package. Local creation requires existing Lua/depot data and valid manifests for this game.</value></data>
+  <data name="Plugin_SourceTrying" xml:space="preserve"><value>Trying {0}…</value></data>
+  <data name="Plugin_LocalSource" xml:space="preserve"><value>Local package</value></data>
+  <data name="Plugin_LocalInstalled" xml:space="preserve"><value>The local package was created and installed.</value></data>
+  <data name="Local_AddHint" xml:space="preserve"><value>Creates a local Lua registration for the AppID, including existing depot and manifest data when available.</value></data>
+  <data name="Local_AddBusy" xml:space="preserve"><value>Another operation is active for this game. Retry the local add after it finishes.</value></data>
+  <data name="Local_AddRegistered" xml:space="preserve"><value>The local Lua registration was created and installed. This entry does not include the depot keys and manifests required for downloading.</value></data>
+  <data name="Local_Add" xml:space="preserve"><value>Add Locally</value></data>
+  <data name="LocalMode_BstHint" xml:space="preserve"><value>Uses BetterSteamTools with local Lua entries. Install the bundled GitHub Release below first. No provider website or browser is used for local add.</value></data>
+  <data name="LocalMode_InstallBundled" xml:space="preserve"><value>Install bundled BetterSteamTools v1.0.4</value></data>
+  <data name="LocalMode_InstallConfirm" xml:space="preserve"><value>Install bundled BetterSteamTools v1.0.4?</value></data>
+  <data name="LocalMode_InstallFailed" xml:space="preserve"><value>The bundled BetterSteamTools installation failed. Close Steam and check folder permissions; previous files were restored where possible.</value></data>
+  <data name="LocalMode_OpenHint" xml:space="preserve"><value>OpenLuaPack creates Lua and manifest packages from real local data. Steam integration can use the bundled BetterSteamTools engine; local add requests installation confirmation if it is missing. It does not create account licenses.</value></data>
+  <data name="LocalMode_RequiresBst" xml:space="preserve"><value>Install BetterSteamTools from Settings first, or select OpenLuaPack. No files were installed.</value></data>
+  <data name="LocalMode_Title" xml:space="preserve"><value>Local add mode</value></data>
+  <data name="LocalMode_RequiresEngine" xml:space="preserve"><value>The local Steam engine is not installed. Complete the bundled BetterSteamTools installation, then retry. No game files were installed.</value></data>
+  <data name="Steam_Checking" xml:space="preserve"><value>Checking the Steam window...</value></data>
+  <data name="Steam_StillStarting" xml:space="preserve"><value>Steam is still starting or updating. Wait, then try again.</value></data>
+  <data name="Steam_CompatibleRetry" xml:space="preserve"><value>Steam did not open. Retrying once with GPU compatibility...</value></data>
+  <data name="Steam_StartupFailed" xml:space="preserve"><value>Steam did not reach a responsive window. Lua and manifest files were preserved.</value></data>
+  <data name="Steam_Ready" xml:space="preserve"><value>Steam window is ready. Lua and manifest files were preserved.</value></data>
+  <data name="Steam_AutoRecovery" xml:space="preserve"><value>Retry failed Steam startup once with GPU compatibility</value></data>
+  <data name="Steam_CompatibilityMode" xml:space="preserve"><value>Start Steam with GPU compatibility</value></data>
+  <data name="Steam_RepairButton" xml:space="preserve"><value>Restart Steam with compatibility</value></data>
+  <data name="Walftech_Connecting" xml:space="preserve"><value>Connecting to FastLua...</value></data>
+  <data name="Walftech_ConnectionTimedOut" xml:space="preserve"><value>FastLua did not respond in time. Try again or use another source.</value></data>
+  <data name="Repair_Title" xml:space="preserve"><value>Startup diagnosis and repair</value></data>
+  <data name="Repair_Auto" xml:space="preserve"><value>Diagnose new game launch errors automatically</value></data>
+  <data name="Repair_Hint" xml:space="preserve"><value>For supported failures, ask Steam to verify game files. This can download files and replace modified game files. No licenses are created. One request per game per 24 hours; no simultaneous validations.</value></data>
+  <data name="Repair_Button" xml:space="preserve"><value>Diagnose the last game error</value></data>
+  <data name="Repair_Idle" xml:space="preserve"><value>Waiting for a new game launch error.</value></data>
+  <data name="Repair_NoError" xml:space="preserve"><value>No supported launch error was found in the recent Steam log.</value></data>
+  <data name="Repair_NotInstalled" xml:space="preserve"><value>The game install folder could not be found. No changes were made.</value></data>
+  <data name="Repair_OwnershipDenied" xml:space="preserve"><value>App {0}: Steam logged an ownership ticket denial near this failure. Check the account that owns the game and its Steam license. File validation cannot grant a license.</value></data>
+  <data name="Repair_GameRunning" xml:space="preserve"><value>Steam still reports the game running. Close it before validation.</value></data>
+  <data name="Repair_AlreadyPending" xml:space="preserve"><value>A Steam validation is already pending. Waiting for its completion log; a second download was not started.</value></data>
+  <data name="Repair_StillFailing" xml:space="preserve"><value>App {0}: validation was already requested in the last 24 hours. No automatic repeat. Check Steam downloads and the game-specific error log.</value></data>
+  <data name="Repair_RequestFailed" xml:space="preserve"><value>The diagnosis or Steam validation request failed. No successful repair has been confirmed.</value></data>
+  <data name="Repair_Requested" xml:space="preserve"><value>App {0}: file validation requested in Steam. Waiting for the actual validation log; the game is not yet confirmed repaired.</value></data>
+  <data name="Repair_ValidationStopped" xml:space="preserve"><value>Steam stopped or cancelled the validation. Check Steam downloads for the reason.</value></data>
+  <data name="Repair_ValidationCompleted" xml:space="preserve"><value>App {0}: Steam finished file validation. Launch the game again to check; successful launch has not been verified.</value></data>
+  <data name="Launch_InvalidExecutable" xml:space="preserve"><value>Use an executable path relative to the game folder. Absolute paths must point to an existing file inside that folder; quotes and arguments do not belong in this field.</value></data>
+  <data name="Repair_MissingExecutable" xml:space="preserve"><value>App {0}: Steam could not resolve the executable path. Check the relative executable path in launch settings. If the EXE exists and the saved path is correct, restart Steam to refresh its launch data.</value></data>
+  <data name="Add_Normal" xml:space="preserve"><value>Normal Add</value></data>
+  <data name="Add_NormalHint" xml:space="preserve"><value>Use LuaTools sources and the FastFetch setting.</value></data>
+  <data name="Update_Title" xml:space="preserve"><value>BetterLuaTools updates</value></data>
+  <data name="Update_Hint" xml:space="preserve"><value>Stable updates come only from BetterLuaTools on GitHub. Settings and Steam integrations are preserved.</value></data>
+  <data name="Update_Check" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="Update_Install" xml:space="preserve"><value>Install update and restart</value></data>
+  <data name="Update_Initial" xml:space="preserve"><value>Updates are checked at startup and every six hours.</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Checking GitHub for a new version…</value></data>
+  <data name="Update_NoRelease" xml:space="preserve"><value>No stable release is published yet.</value></data>
+  <data name="Update_Current" xml:space="preserve"><value>You have the latest stable version.</value></data>
+  <data name="Update_Available" xml:space="preserve"><value>BetterLuaTools {0} is available.</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Downloading and verifying the installer…</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Installer verified. Ready to restart.</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Update could not be verified or completed. Please try again.</value></data>
+  <data name="Update_Busy" xml:space="preserve"><value>Wait for active downloads and installations to finish before updating.</value></data>
+  <data name="Tray_ExitAll" xml:space="preserve"><value>Exit app and BetterPlugin</value></data>
+</root>
