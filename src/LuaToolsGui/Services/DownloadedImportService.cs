@@ -25,7 +25,8 @@ public static class DownloadedImportService
     }
 
     internal static async Task<bool> InstallDownloadedPackageAsync(string path, long appId,
-        Func<string, CancellationToken, Task<bool>> install, CancellationToken ct)
+        Func<string, CancellationToken, Task<bool>> install, CancellationToken ct,
+        DownloadedPackagesService? savedPackages = null, string provider = "FastLua", bool keepFile = false)
     {
         // Validate the contents, not the name or Content-Type supplied by the website.
         long? packageId = await Task.Run(() =>
@@ -40,7 +41,13 @@ public static class DownloadedImportService
             return PackageAppId(stream);
         }, ct);
         if (packageId != appId) throw new InvalidDataException("Downloaded package AppID mismatch");
-        if (!await install(path, ct)) return false;
+        // Preserve a validated copy before entering the install/overwrite queue, so an interrupted
+        // installer or a stalled earlier game cannot lose the already downloaded package.
+        var saved = savedPackages is not null ? await savedPackages.SaveValidatedAsync(path, appId, provider, ct) : null;
+        bool installed = await install(path, ct);
+        if (saved is not null) savedPackages!.Mark(saved, installed ? DownloadedPackagesService.PackageState.Installed : DownloadedPackagesService.PackageState.Ready);
+        if (!installed) return false;
+        if (keepFile) return true;
 
         // A completed WebView download can briefly retain its handle. Only delete after a
         // confirmed successful install; cancelled/failed imports retain the package for retry.

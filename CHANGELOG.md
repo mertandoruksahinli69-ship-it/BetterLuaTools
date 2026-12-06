@@ -1,4 +1,12 @@
-# BetterLuaTools 1.1.5
+# BetterLuaTools 1.1.6
+
+- Settings now lists downloaded game packages and active/failed provider requests with **Retry download** and cancel actions.
+- Retrying an active download cancels it and waits for its browser/importer to stop before starting another request for that game.
+- Validated FastLua/BetterPlugin packages survive successful, failed or interrupted imports and app updates. **Install saved package** reuses the file without a new network request and keeps installs in request order.
+- Settings can recover valid completed packages from the app’s old temporary download folder; incomplete packages stay untouched.
+- Updates retain sign-in sessions, settings and API keys. The detached-updater fixture additionally checks encrypted-session and settings backup bytes.
+
+## BetterLuaTools 1.1.5
 
 - Corrects the release build's WebView2 download to the full offline x64 runtime. Compiler/build preparation rejects a small online bootstrapper even if it has a valid Microsoft signature.
 - Retains the GitHub update channel and persistent plugin backend introduced in 1.1.4.

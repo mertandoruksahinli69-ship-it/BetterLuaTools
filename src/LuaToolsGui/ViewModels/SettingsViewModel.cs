@@ -25,6 +25,7 @@ public partial class SettingsViewModel : ObservableObject
     private readonly SteamService _steam;
     private readonly HubcapService _hubcap;
     private readonly ApplicationUpdateService? _updates;
+    public SavedDownloadsViewModel? Downloaded { get; }
     public Func<Task>? RequestInstallApplicationUpdate { get; set; }
     public string ApplicationVersion => "BetterLuaTools " + ApplicationUpdateService.CurrentVersion;
     public string ApplicationUpdateStatus => _updates?.State.Message ?? Resources.Strings.Update_Initial;
@@ -347,13 +348,14 @@ public partial class SettingsViewModel : ObservableObject
     public Action? RequestRestartPrompt { get; set; }
 
     public SettingsViewModel(SettingsService settings, AuthService auth, SteamService steam,
-        HubcapService hubcap, ApplicationUpdateService? updates = null)
+        HubcapService hubcap, ApplicationUpdateService? updates = null, SavedDownloadsViewModel? downloaded = null)
     {
         _settings = settings;
         _auth = auth;
         _steam = steam;
         _hubcap = hubcap;
         _updates = updates;
+        Downloaded = downloaded;
         if (_updates is not null) _updates.Changed += RefreshApplicationUpdates;
         _auth.AuthStateChanged += RefreshAccount;
         RefreshAccount();
@@ -497,6 +499,7 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>Called by the View when loaded. Auto-refreshes stats if a key is saved.</summary>
     public void OnViewLoaded()
     {
+        Downloaded?.Refresh();
         if (HubcapIsKeyConfigured)
             RefreshHubcapStatsCommand.Execute(null);
         // Re-sync FastFetch in case the Add screen's toggle changed it this session (both are singletons

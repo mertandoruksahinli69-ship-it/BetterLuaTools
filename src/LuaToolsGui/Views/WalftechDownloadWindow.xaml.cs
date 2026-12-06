@@ -76,6 +76,7 @@ public partial class WalftechDownloadWindow : Window
     internal Action<CoreWebView2>? ConfigureBrowser { get; init; }
     internal string? UserDataFolder { get; init; }
     internal ProviderBrowserSession? BrowserSession { get; init; }
+    internal DownloadedPackagesService? SavedPackages { get; init; }
     internal bool AllowSiteAdvertising { get; init; }
 
     public WalftechDownloadWindow(long appId, Func<string, CancellationToken, Task<bool>> install, Action<string> report)
@@ -501,7 +502,7 @@ public partial class WalftechDownloadWindow : Window
         {
             Status(Strings.Downloads_Status_Installing);
             Hide(); // the main page owns the existing overwrite-confirmation overlay
-            bool installed = await DownloadedImportService.InstallDownloadedPackageAsync(path, _appId, _install, _shutdown.Token);
+            bool installed = await DownloadedImportService.InstallDownloadedPackageAsync(path, _appId, _install, _shutdown.Token, SavedPackages, Provider.ToString());
             if (installed) { Outcome = WalftechService.Result.Installed; Status(Strings.Walftech_Installed); Close(); }
             else { Outcome = WalftechService.Result.Cancelled; Status(Strings.Add_Status_Cancelled); Close(); }
         }

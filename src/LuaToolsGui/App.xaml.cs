@@ -58,6 +58,8 @@ public partial class App : Application
                 services.AddSingleton<HubcapService>();
                 services.AddSingleton<LocalPackageService>();
                 services.AddSingleton<WalftechService>();
+                services.AddSingleton<DownloadedPackagesService>();
+                services.AddSingleton<SavedDownloadsViewModel>();
                 // Central download queue. Singleton + hosted service (same pattern as HttpServerService
                 // below): the hosted lifetime runs the scheduler pump, and view models resolve the same
                 // instance to enqueue and observe.
@@ -222,6 +224,7 @@ public partial class App : Application
 
         // Turning off "Minimize to tray" while hidden in the tray → bring the window back.
         settingsVm.RequestShowWindow = () => Dispatcher.Invoke(window.RestoreFromTray);
+        _host.Services.GetRequiredService<SavedDownloadsViewModel>().RequestDownloadsPage = window.NavigateToDownloads;
 
         // Relaunching the app (single-instance) signals this event → surface the existing window and
         // check for any protocol URL a second instance wrote. AutoReset + executeOnlyOnce:false so it

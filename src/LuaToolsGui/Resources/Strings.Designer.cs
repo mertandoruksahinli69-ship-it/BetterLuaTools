@@ -13,6 +13,22 @@ using System.Resources;
 
 public static class Strings
 {
+    public static string SavedDownloads_Title => Get(nameof(SavedDownloads_Title));
+    public static string SavedDownloads_Hint => Get(nameof(SavedDownloads_Hint));
+    public static string SavedDownloads_OpenFolder => Get(nameof(SavedDownloads_OpenFolder));
+    public static string SavedDownloads_Refresh => Get(nameof(SavedDownloads_Refresh));
+    public static string SavedDownloads_OpenQueue => Get(nameof(SavedDownloads_OpenQueue));
+    public static string SavedDownloads_Recover => Get(nameof(SavedDownloads_Recover));
+    public static string SavedDownloads_Active => Get(nameof(SavedDownloads_Active));
+    public static string SavedDownloads_Empty => Get(nameof(SavedDownloads_Empty));
+    public static string SavedDownloads_RetryDownload => Get(nameof(SavedDownloads_RetryDownload));
+    public static string SavedDownloads_InstallSaved => Get(nameof(SavedDownloads_InstallSaved));
+    public static string SavedDownloads_Ready => Get(nameof(SavedDownloads_Ready));
+    public static string SavedDownloads_Installed => Get(nameof(SavedDownloads_Installed));
+    public static string SavedDownloads_Missing => Get(nameof(SavedDownloads_Missing));
+    public static string SavedDownloads_Error => Get(nameof(SavedDownloads_Error));
+    public static string SavedDownloads_RetryWaiting => Get(nameof(SavedDownloads_RetryWaiting));
+    public static string SavedDownloads_Recovered => Get(nameof(SavedDownloads_Recovered));
     public static string Update_Title => Get(nameof(Update_Title));
     public static string Update_Hint => Get(nameof(Update_Hint));
     public static string Update_Check => Get(nameof(Update_Check));

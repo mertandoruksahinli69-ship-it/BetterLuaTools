@@ -709,4 +709,20 @@ Hayır - durdur ama dosyaları koru
   <data name="Update_Failed" xml:space="preserve"><value>Güncelleme doğrulanamadı veya tamamlanamadı. Tekrar deneyebilirsin.</value></data>
   <data name="Update_Busy" xml:space="preserve"><value>Güncellemeden önce devam eden indirme ve kurulumların bitmesini bekle.</value></data>
   <data name="Tray_ExitAll" xml:space="preserve"><value>Uygulamayı ve BetterPlugin’i kapat</value></data>
+  <data name="SavedDownloads_Title" xml:space="preserve"><value>İndirilenler</value></data>
+  <data name="SavedDownloads_Hint" xml:space="preserve"><value>Tamamlanan FastLua ve BetterPlugin paketleri güncellemeden sonra da burada saklanır. Takılan indirmeyi yeniden başlatabilir veya kayıtlı paketi tekrar indirmeden kurabilirsin. Diğer indirmeler indirme kuyruğundadır.</value></data>
+  <data name="SavedDownloads_OpenFolder" xml:space="preserve"><value>İndirme klasörünü aç</value></data>
+  <data name="SavedDownloads_Refresh" xml:space="preserve"><value>Yenile</value></data>
+  <data name="SavedDownloads_OpenQueue" xml:space="preserve"><value>İndirme kuyruğunu aç</value></data>
+  <data name="SavedDownloads_Recover" xml:space="preserve"><value>Geçici paketleri kurtar</value></data>
+  <data name="SavedDownloads_Active" xml:space="preserve"><value>Etkin ve tamamlanmamış işlemler</value></data>
+  <data name="SavedDownloads_Empty" xml:space="preserve"><value>Henüz kayıtlı paket yok. Yeni tamamlanan paketler burada görünecek. Geçerli geçici paketleri de kurtarabilirsin.</value></data>
+  <data name="SavedDownloads_RetryDownload" xml:space="preserve"><value>İndirmeyi tekrar dene</value></data>
+  <data name="SavedDownloads_InstallSaved" xml:space="preserve"><value>Kayıtlı paketi kur</value></data>
+  <data name="SavedDownloads_Ready" xml:space="preserve"><value>Kuruluma hazır</value></data>
+  <data name="SavedDownloads_Installed" xml:space="preserve"><value>Kuruldu · paket saklandı</value></data>
+  <data name="SavedDownloads_Missing" xml:space="preserve"><value>Kayıtlı dosya bulunamadı</value></data>
+  <data name="SavedDownloads_Error" xml:space="preserve"><value>Paket açılamadı veya kurulamadı. Listeyi yenileyebilir ya da indirmeyi tekrar deneyebilirsin.</value></data>
+  <data name="SavedDownloads_RetryWaiting" xml:space="preserve"><value>Tekrar denemeden önce mevcut işlemin durmasını bekle. İkinci bir indirme başlatılmadı.</value></data>
+  <data name="SavedDownloads_Recovered" xml:space="preserve"><value>{0} geçerli geçici paket bulundu. Orijinal dosyalar korundu.</value></data>
 </root>

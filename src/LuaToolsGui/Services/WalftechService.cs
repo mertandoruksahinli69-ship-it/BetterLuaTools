@@ -7,8 +7,11 @@ namespace LuaToolsGui.Services;
 /// <summary>Independent background downloads with imports committed in request order.</summary>
 public sealed class WalftechService : IDisposable
 {
-    public WalftechService(LocalPackageService? local = null)
+    private readonly DownloadedPackagesService? _savedPackages;
+    public event Action? Changed;
+    public WalftechService(LocalPackageService? local = null, DownloadedPackagesService? savedPackages = null)
     {
+        _savedPackages = savedPackages;
         if (local is not null)
         {
             CreateLocalPackage = local.CreateAsync;
@@ -53,6 +56,28 @@ public sealed class WalftechService : IDisposable
 
     public State? GetState(long appId) { lock (_gate) return _states.GetValueOrDefault(appId); }
     public bool HasActiveRequests { get { lock (_gate) return _active.Count > 0; } }
+    public IReadOnlyList<State> GetStates() { lock (_gate) return _states.Values.ToArray(); }
+
+    public Task<State> InstallSavedAsync(string id, Action<string>? report = null)
+    {
+        var package = _savedPackages?.Read().SingleOrDefault(p => p.Id == id) ?? throw new InvalidOperationException("Saved package unavailable");
+        return Enqueue(package.AppId, report, false, false, id);
+    }
+
+    public async Task<State> RetryDownloadAsync(long appId, Action<string>? report = null, CancellationToken ct = default)
+    {
+        Task<State>? previous;
+        lock (_gate)
+        {
+            previous = _active.GetValueOrDefault(appId)?.Task;
+            if (_active.TryGetValue(appId, out var active)) active.Cancel.Cancel();
+        }
+        // Never overlap two provider windows for the same game. A non-responsive importer must
+        // finish unwinding before a replacement request can touch its shared confirmation overlay.
+        if (previous is not null) await previous.WaitAsync(TimeSpan.FromSeconds(15), ct);
+        ct.ThrowIfCancellationRequested();
+        return await DownloadAsync(appId, report, useFallbacks: true);
+    }
 
     public Task<State> DownloadAsync(long appId, Action<string>? report = null, bool useFallbacks = false) =>
         Enqueue(appId, report, useFallbacks, localOnly: false);
@@ -60,7 +85,7 @@ public sealed class WalftechService : IDisposable
     public Task<State> DownloadLocalAsync(long appId, Action<string>? report = null) =>
         Enqueue(appId, report, useFallbacks: false, localOnly: true);
 
-    private Task<State> Enqueue(long appId, Action<string>? report, bool useFallbacks, bool localOnly)
+    private Task<State> Enqueue(long appId, Action<string>? report, bool useFallbacks, bool localOnly, string? savedId = null)
     {
         if (appId is <= 0 or >= 2_000_000_000) throw new ArgumentOutOfRangeException(nameof(appId));
         lock (_gate)
@@ -84,7 +109,7 @@ public sealed class WalftechService : IDisposable
             request.Previous = _installTail.IsCompleted ? Task.CompletedTask : _installTail;
             // Keep earlier unfinished requests in the barrier even when a later request is cancelled.
             _installTail = Task.WhenAll(request.Previous, request.Completed.Task);
-            request.Task = RunAsync(appId, cancel, localOnly);
+            request.Task = RunAsync(appId, cancel, localOnly, savedId);
             _active.Add(appId, request);
             return request.Task;
         }
@@ -95,7 +120,7 @@ public sealed class WalftechService : IDisposable
         lock (_gate) if (_active.TryGetValue(appId, out var active)) active.Cancel.Cancel();
     }
 
-    private async Task<State> RunAsync(long appId, CancellationTokenSource cancel, bool localOnly)
+    private async Task<State> RunAsync(long appId, CancellationTokenSource cancel, bool localOnly, string? savedId)
     {
         await Task.Yield(); // register the active request before completion/cleanup can occur
         bool installed = false;
@@ -113,6 +138,7 @@ public sealed class WalftechService : IDisposable
                 reports = _active[appId].Reports.ToArray();
             }
             Notify(reports, value);
+            Changed?.Invoke();
         }
         try
         {
@@ -121,9 +147,12 @@ public sealed class WalftechService : IDisposable
             lock (_gate) _active[appId].HasDownloadSlot = true;
             cancel.Token.ThrowIfCancellationRequested();
             Update(Strings.Common_Loading);
-            installed = !localOnly && RunProvider is { } provider
+            installed = savedId is not null
+                ? await _savedPackages!.InstallAsync(savedId, (path, token) => ImportInOrderAsync(appId, path, Update, token), cancel.Token)
+                : !localOnly && RunProvider is { } provider
                 ? await provider(appId, Update, cancel.Token)
                 : await RunChainAsync(appId, Update, cancel.Token, localOnly);
+            if (savedId is not null) Update(installed ? Strings.Walftech_Installed : Strings.Add_Status_Cancelled);
             if (!installed) error = message;
         }
         catch (OperationCanceledException) { message = Strings.Add_Status_Cancelled; }
@@ -147,6 +176,7 @@ public sealed class WalftechService : IDisposable
             cancel.Dispose();
         }
         Notify(completedReports, message);
+        Changed?.Invoke();
         return completedState;
     }
 
@@ -229,7 +259,7 @@ public sealed class WalftechService : IDisposable
         if (GetLocalEntryError?.Invoke() is { } error) { report(error); return Result.Failed; }
         LocalPackageService.Entry entry = await create(appId, ct);
         bool installed = await DownloadedImportService.InstallDownloadedPackageAsync(entry.Path, appId,
-            (path, token) => ImportInOrderAsync(appId, path, report, token), ct);
+            (path, token) => ImportInOrderAsync(appId, path, report, token), ct, _savedPackages, "Local");
         report(!installed ? Strings.Add_Status_Cancelled
             : entry.HasDepotData ? Strings.Plugin_LocalInstalled : Strings.Local_AddRegistered);
         return installed ? Result.Installed : Result.Cancelled;
@@ -241,7 +271,7 @@ public sealed class WalftechService : IDisposable
         string? path = await create(appId, ct);
         if (path is null) return Result.Unavailable;
         bool installed = await DownloadedImportService.InstallDownloadedPackageAsync(path, appId,
-            (package, token) => ImportInOrderAsync(appId, package, report, token), ct);
+            (package, token) => ImportInOrderAsync(appId, package, report, token), ct, _savedPackages, "Local");
         report(installed ? Strings.Plugin_LocalInstalled : Strings.Add_Status_Cancelled);
         return installed ? Result.Installed : Result.Cancelled;
     }
@@ -261,7 +291,7 @@ public sealed class WalftechService : IDisposable
             {
                 return await ImportInOrderAsync(appId, path, report, token);
             }, report) { Owner = app.MainWindow, AllowSiteAdvertising = true, Provider = source,
-                BrowserSession = _browserSession ??= new ProviderBrowserSession() };
+                BrowserSession = _browserSession ??= new ProviderBrowserSession(), SavedPackages = _savedPackages };
             using var registration = ct.Register(() => app.Dispatcher.BeginInvoke(() =>
             {
                 if (!window.Completion.IsCompleted) window.Close();

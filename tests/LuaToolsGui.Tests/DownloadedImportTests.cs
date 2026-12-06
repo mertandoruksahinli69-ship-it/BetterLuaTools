@@ -137,6 +137,7 @@ public sealed class DownloadedImportTests : IDisposable
             };
             </script></body></html>
             """);
+        var savedPackages = new DownloadedPackagesService(Path.Combine(_root, "saved-packages"));
         var completion = new TaskCompletionSource<(bool Installed, bool Deleted, bool Blocked, string Status)>(TaskCreationOptions.RunContinuationsAsynchronously);
         var thread = new Thread(() =>
         {
@@ -164,6 +165,7 @@ public sealed class DownloadedImportTests : IDisposable
                     return Task.FromResult(installed);
                 }, status => lastStatus = status)
                 {
+                    SavedPackages = savedPackages,
                     UserDataFolder = Path.Combine(_root, "webview-profile"),
                     ConfigureBrowser = core =>
                     {
@@ -232,6 +234,9 @@ public sealed class DownloadedImportTests : IDisposable
         Assert.True(result.Installed, result.Status);
         Assert.True(result.Deleted, "Downloaded ZIP was not cleaned up: " + result.Status);
         Assert.True(result.Blocked, "Provider verification refusal was not detected before the test deadline.");
+        var saved = Assert.Single(savedPackages.Read());
+        Assert.Equal(DownloadedPackagesService.PackageState.Installed, saved.State);
+        Assert.Equal(payload, File.ReadAllBytes(savedPackages.PayloadPath(saved)));
         Assert.True(File.Exists(Path.Combine(_root, "Steam", "config", "stplug-in", "620.lua")));
         Assert.True(File.Exists(Path.Combine(_root, "Steam", "depotcache", "621_12345.manifest")));
     }

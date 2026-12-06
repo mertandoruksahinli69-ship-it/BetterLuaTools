@@ -35,6 +35,16 @@ $updaterSetup = Join-Path $updaterFixture 'BetterLuaTools-Setup-x64.exe'
 $updaterSentinel = Join-Path $updaterInstalled 'saved-profile.fixture'
 [IO.File]::WriteAllText($updaterSentinel, 'Preserve settings, sessions, keys and Steam selections')
 $updaterBefore = (Get-FileHash -LiteralPath $updaterSentinel).Hash
+$updaterCredentials = @{}
+foreach ($credentialName in @('auth.dat','settings.json','settings.json.bak')) {
+    $credentialPath = Join-Path $updaterInstalled $credentialName
+    if ($credentialName -eq 'auth.dat') {
+        [IO.File]::WriteAllBytes($credentialPath, [byte[]](0..255)) # synthetic encrypted-session fixture
+    } else {
+        [IO.File]::WriteAllText($credentialPath, '{"HubcapApiKey":"fixture-key","SelectedMode":"Bst","ContinueAsGuest":false,"GuestName":"fixture"}')
+    }
+    $updaterCredentials[$credentialPath] = (Get-FileHash -LiteralPath $credentialPath).Hash
+}
 $updaterParent = Start-Process -FilePath $updaterTarget -ArgumentList '--fixture-parent' -WindowStyle Hidden -PassThru
 $updaterTicks = $updaterParent.StartTime.ToUniversalTime().Ticks
 $updaterStart = [Diagnostics.ProcessStartInfo]::new($Application)
@@ -53,4 +63,7 @@ while (-not (Test-Path -LiteralPath $updaterResume) -and [DateTime]::UtcNow -lt 
 if ((Get-Content -LiteralPath $updaterResume -Raw) -ne '2 --minimized --tray-locked') { throw 'Updated backend did not resume correctly.' }
 if ((Get-FileHash -LiteralPath $updaterTarget).Hash -ne (Get-FileHash -LiteralPath (Join-Path $updaterPayload 'BetterLuaTools.exe')).Hash) { throw 'Target binary mismatch.' }
 if ((Get-FileHash -LiteralPath $updaterSentinel).Hash -ne $updaterBefore) { throw 'Saved profile changed.' }
+foreach ($credentialPath in $updaterCredentials.Keys) {
+    if ((Get-FileHash -LiteralPath $credentialPath).Hash -ne $updaterCredentials[$credentialPath]) { throw "Saved session or API keys changed: $credentialPath" }
+}
 Write-Output "Detached updater passed: waited for old process, installed verified package, preserved profile, resumed new backend. Evidence: $updaterFixture"

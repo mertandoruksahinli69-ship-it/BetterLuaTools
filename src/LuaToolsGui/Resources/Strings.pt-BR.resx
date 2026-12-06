@@ -709,4 +709,20 @@ Cancelar - continuar baixando</value></data>
   <data name="Update_Failed" xml:space="preserve"><value>Update could not be verified or completed. Please try again.</value></data>
   <data name="Update_Busy" xml:space="preserve"><value>Wait for active downloads and installations to finish before updating.</value></data>
   <data name="Tray_ExitAll" xml:space="preserve"><value>Exit app and BetterPlugin</value></data>
+  <data name="SavedDownloads_Title" xml:space="preserve"><value>Downloaded packages</value></data>
+  <data name="SavedDownloads_Hint" xml:space="preserve"><value>Completed FastLua and BetterPlugin packages are kept here, including after an update. Retry a stalled download, or install a saved package without downloading it again. Other downloads remain in the download queue.</value></data>
+  <data name="SavedDownloads_OpenFolder" xml:space="preserve"><value>Open download folder</value></data>
+  <data name="SavedDownloads_Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SavedDownloads_OpenQueue" xml:space="preserve"><value>Open download queue</value></data>
+  <data name="SavedDownloads_Recover" xml:space="preserve"><value>Recover temporary packages</value></data>
+  <data name="SavedDownloads_Active" xml:space="preserve"><value>Active and unfinished requests</value></data>
+  <data name="SavedDownloads_Empty" xml:space="preserve"><value>No saved packages yet. New completed packages will appear here; you can also recover valid temporary packages.</value></data>
+  <data name="SavedDownloads_RetryDownload" xml:space="preserve"><value>Retry download</value></data>
+  <data name="SavedDownloads_InstallSaved" xml:space="preserve"><value>Install saved package</value></data>
+  <data name="SavedDownloads_Ready" xml:space="preserve"><value>Ready to install</value></data>
+  <data name="SavedDownloads_Installed" xml:space="preserve"><value>Installed · package retained</value></data>
+  <data name="SavedDownloads_Missing" xml:space="preserve"><value>Saved file is missing</value></data>
+  <data name="SavedDownloads_Error" xml:space="preserve"><value>The package could not be opened or installed. Refresh the list or retry the download.</value></data>
+  <data name="SavedDownloads_RetryWaiting" xml:space="preserve"><value>Wait for the current operation to stop before retrying. No duplicate download was started.</value></data>
+  <data name="SavedDownloads_Recovered" xml:space="preserve"><value>Found {0} valid temporary packages. Original files were preserved.</value></data>
 </root>

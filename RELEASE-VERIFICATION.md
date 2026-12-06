@@ -1,9 +1,10 @@
-# BetterLuaTools 1.1.5 verification
+# BetterLuaTools 1.1.6 verification
 
 Target: Windows x64, .NET 8 WPF. Own update repository: mertandoruksahinli69-ship-it/BetterLuaTools.
 
-- Local 1.1.4 Release suite: 533 passed, 0 failed, 0 skipped (51 seconds). The same suite runs again for each release in CI.
-- Localization structure: 29 language files, 637 keys, valid XML and matching placeholders. New update labels are Turkish/English; other locales use English for these new labels.
+- Local 1.1.6 Release suite: 544 passed, 0 failed, 0 skipped. The same suite runs again for each release in CI.
+- Localization structure: 29 language files, 653 keys, valid XML and matching placeholders. New update labels are Turkish/English; other locales use English for these new labels.
+- Download recovery regressions cover retained packages, cancellation and import failure, restart recovery, tamper rejection, no-network reinstallation and cancellation-before-retry. The hidden WebView2 integration test verifies that a real browser download is archived before its staging file is removed.
 - Update regressions cover numeric stable-version ordering, downgrade/prerelease/draft rejection, wrong repository/URL/digest rejection, verified staging and tampered payload cleanup.
 - Lifecycle regressions cover installed plugin + close-to-tray disabled, explicit full exit, and silent protocol installs retaining the backend.
 - GitHub application-only installation uses /APPUPDATE=1 to preserve integrations and user data. Upstream /check-updates still returns disabled without contacting upstream feeds.
