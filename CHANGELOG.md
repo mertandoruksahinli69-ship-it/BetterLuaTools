@@ -1,4 +1,11 @@
-# BetterLuaTools 1.1.6
+# BetterLuaTools 1.1.7
+
+- Adds **Download with OpenLuaPack** next to the BetterPlugin action in Steam.
+- OpenLuaPack now sends the selected AppID through the live Walftech/OpenLua/Remlua provider flow. It never reads local Lua variants, appinfo/config files or cached manifests to create the package, and never falls back to an empty AppID registration.
+- Rebuilds packages from newly downloaded data only after validating the selected AppID, depot keys, binary manifest identities and version pins. Incomplete packages are rejected; provider verification/authorization failures stop the chain.
+- Desktop OpenLuaPack mode uses the same live flow. Downloads remain cancelable, ordered at installation and retryable in Settings.
+
+## BetterLuaTools 1.1.6
 
 - Settings now lists downloaded game packages and active/failed provider requests with **Retry download** and cancel actions.
 - Retrying an active download cancels it and waits for its browser/importer to stop before starting another request for that game.

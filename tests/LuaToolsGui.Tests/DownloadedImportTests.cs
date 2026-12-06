@@ -252,7 +252,12 @@ public sealed class DownloadedImportTests : IDisposable
             {
                 using var bytes = new MemoryStream();
                 using (var zip = new ZipArchive(bytes, ZipArchiveMode.Create, leaveOpen: true))
-                using (var writer = new StreamWriter(zip.CreateEntry($"{id}.lua").Open())) writer.Write($"addappid({id})\n");
+                {
+                    using (var writer = new StreamWriter(zip.CreateEntry($"{id}.lua").Open()))
+                        writer.Write($"addappid({id})\naddappid({id + 1}, 1, \"{new string('a', 64)}\")\nsetManifestid({id + 1}, \"123\", 0)\n");
+                    using var manifest = zip.CreateEntry($"{id + 1}_123.manifest").Open();
+                    manifest.Write(OpenLuaPackTests.Manifest(id + 1, 123));
+                }
                 byte[] payload = bytes.ToArray();
                 string html = $$"""
                     <html><body><input id="appid-input" value="{{id}}"><button id="submit-button">Generate</button>
@@ -265,8 +270,16 @@ public sealed class DownloadedImportTests : IDisposable
                     </script></body></html>
                     """;
                 var host = new WalftechDownloadWindow(id,
-                    (path, _) => Task.FromResult(installer.InstallZip(path, id).LuaInstalled), _ => { })
+                    (path, _) =>
+                    {
+                        using var packed = ZipFile.OpenRead(path);
+                        using var reader = new StreamReader(packed.GetEntry(id + ".lua")!.Open());
+                        Assert.Contains("OpenLuaPack", reader.ReadToEnd());
+                        Assert.NotNull(packed.GetEntry($"{id + 1}_123.manifest"));
+                        return Task.FromResult(installer.InstallZip(path, id).LuaInstalled);
+                    }, _ => { })
                 {
+                    RequireDepotData = true,
                     BrowserSession = session,
                     TimeoutOverride = _ => TimeSpan.FromSeconds(45),
                     ConfigureBrowser = core =>

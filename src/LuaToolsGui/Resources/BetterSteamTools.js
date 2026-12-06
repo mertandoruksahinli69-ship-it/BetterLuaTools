@@ -1,13 +1,13 @@
 (() => {
   'use strict';
-  const version = '1.1.6';
+  const version = '1.1.7';
   if (window.__BetterSteamTools?.version === version) return;
   window.__BetterSteamTools?.dispose();
   const text = __BST_TEXT__;
   const legacy = '.luatools-header-button';
   const style = document.createElement('style');
   style.textContent = `${legacy},#lt-settings-check{display:none!important}
-    #bettersteamtools-add{display:inline-flex;align-items:center;margin:0 6px;vertical-align:middle;max-width:100%}
+    #bettersteamtools-add{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 6px;vertical-align:middle;max-width:100%}
     #bettersteamtools-add > a{cursor:pointer}
     #bettersteamtools-add > a:focus-visible{outline:2px solid #67c1f5;outline-offset:2px}
     #bettersteamtools-add > a[aria-disabled="true"]{opacity:.65;cursor:wait}
@@ -63,14 +63,21 @@
       const title = document.createElement('span'); title.textContent = text.add;
       add.appendChild(title); add.setAttribute('aria-label', text.add);
       add.title = text.add + ' · ' + text.provider;
+      const open = document.createElement('a'); open.href = '#';
+      open.className = 'btnv6_blue_hoverfade btn_medium'; open.dataset.openluapack = '';
+      const openTitle = document.createElement('span'); openTitle.textContent = text.open;
+      open.appendChild(openTitle); open.setAttribute('aria-label', text.open);
       const status = document.createElement('div'); status.dataset.status = ''; status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
-      box.append(add, status); selected.host.appendChild(box);
+      box.append(add, open, status); selected.host.appendChild(box);
       const show = data => {
         if (!box.isConnected || currentId !== id) return;
         add.setAttribute('aria-disabled', String(Boolean(data.busy)));
+        open.setAttribute('aria-disabled', String(Boolean(data.busy)));
         status.textContent = data.error || data.message || '';
         add.title = [text.add, text.provider, status.textContent].filter(Boolean).join(' · ');
         add.setAttribute('data-tooltip-text', add.title);
+        open.title = [text.open, status.textContent].filter(Boolean).join(' · ');
+        open.setAttribute('data-tooltip-text', open.title);
       };
       const poll = async () => {
         try {
@@ -83,6 +90,13 @@
         if (add.getAttribute('aria-disabled') === 'true') return;
         show({busy: true, message: text.loading});
         try { await rpc('StartWalftechAdd', id); await poll(); }
+        catch { show({error: text.error}); }
+      });
+      open.addEventListener('click', async event => {
+        event.preventDefault(); event.stopPropagation();
+        if (open.getAttribute('aria-disabled') === 'true') return;
+        show({busy: true, message: text.loading});
+        try { await rpc('StartOpenLuaPackAdd', id); await poll(); }
         catch { show({error: text.error}); }
       });
       // Resume status after SPA navigation without starting another download.

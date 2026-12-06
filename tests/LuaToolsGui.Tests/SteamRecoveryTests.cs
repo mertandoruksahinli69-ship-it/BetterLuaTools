@@ -258,6 +258,8 @@ public class SteamRecoveryTests : IDisposable
     [InlineData(500, 5)]
     [InlineData(504, 5)]
     [InlineData(403, 0)]
+    [InlineData(404, 1)]
+    [InlineData(410, 1)]
     [InlineData(429, 0)]
     public void ProviderHttpErrorsKeepAuthorizationSeparateFromConnectivity(int status, int expected) =>
         Assert.Equal((Result)expected, WalftechDownloadWindow.HttpFailure(status));

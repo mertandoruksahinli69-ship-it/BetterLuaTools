@@ -114,7 +114,8 @@ public partial class SavedDownloadsViewModel : ObservableObject
         try
         {
             Message = Strings.Common_Loading;
-            var state = await _walftech.RetryDownloadAsync(appId);
+            var state = await _walftech.RetryDownloadAsync(appId, forceOpenLuaPack:
+                _packages.Read().FirstOrDefault(p => p.AppId == appId)?.Source == "OpenLuaPack");
             Message = state.Message;
         }
         catch (Exception ex) when (ex is IOException or InvalidOperationException or TimeoutException) { Message = Strings.SavedDownloads_RetryWaiting; }

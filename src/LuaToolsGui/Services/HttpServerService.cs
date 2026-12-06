@@ -174,6 +174,7 @@ public class HttpServerService : IHostedService
                 var p when req.HttpMethod == "POST" && MatchPost(p, "/walftech/{appid}", out var id) => HandleWalftech(long.Parse(id), "start"),
                 var p when req.HttpMethod == "GET" && MatchGet(p, "/walftech-status/{appid}", out var id) => HandleWalftech(long.Parse(id), "status"),
                 var p when req.HttpMethod == "POST" && MatchPost(p, "/walftech-cancel/{appid}", out var id) => HandleWalftech(long.Parse(id), "cancel"),
+                var p when req.HttpMethod == "POST" && MatchPost(p, "/openluapack/{appid}", out var id) => HandleWalftech(long.Parse(id), "openluapack"),
                 var p when MatchGet(p, "/has/{appid}", out var id) => await HandleHas(long.Parse(id)),
                 // Steam-plugin headless add: reflects the app's real DownloadViewModel.
                 var p when MatchPost(p, "/add/{appid}", out var id) => await HandleAdd(long.Parse(id), req),
@@ -237,6 +238,7 @@ public class HttpServerService : IHostedService
         if (appId is <= 0 or >= 2_000_000_000) return (400, JsonErr("Invalid AppID"));
         var service = _services.GetRequiredService<WalftechService>();
         if (action == "start") _ = service.DownloadAsync(appId, useFallbacks: true);
+        else if (action == "openluapack") _ = service.DownloadOpenLuaPackAsync(appId);
         else if (action == "cancel") service.Cancel(appId);
         var state = service.GetState(appId);
         return (200, Json(new

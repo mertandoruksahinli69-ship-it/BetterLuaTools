@@ -245,6 +245,7 @@ public class CefInjectorService : IHostedService
         {
             ["HasLuaToolsForApp"] = ("GET", "/has/{appid}"),
             ["StartWalftechAdd"] = ("POST", "/walftech/{appid}"),
+            ["StartOpenLuaPackAdd"] = ("POST", "/openluapack/{appid}"),
             ["GetWalftechAddStatus"] = ("GET", "/walftech-status/{appid}"),
             ["CancelWalftechAdd"] = ("POST", "/walftech-cancel/{appid}"),
             ["CheckApisForApp"] = ("POST", "/check-sources/{appid}"),
@@ -410,6 +411,7 @@ public class CefInjectorService : IHostedService
         return ReadBundledScript("BetterSteamTools.js").Replace("__BST_TEXT__", JsonSerializer.Serialize(new
         {
             add = Resources.Strings.Plugin_AddBetterSteamTools,
+            open = Resources.Strings.OpenLuaPack_Download,
             provider = Resources.Strings.Walftech_Get,
             cancel = Resources.Strings.Mode_Cancel,
             loading = Resources.Strings.Common_Loading,

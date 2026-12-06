@@ -662,7 +662,7 @@ Hayır - durdur ama dosyaları koru
   <data name="LocalMode_InstallBundled" xml:space="preserve"><value>Paketteki BetterSteamTools v1.0.4 sürümünü kur</value></data>
   <data name="LocalMode_InstallConfirm" xml:space="preserve"><value>Paketteki BetterSteamTools v1.0.4 kurulsun mu?</value></data>
   <data name="LocalMode_InstallFailed" xml:space="preserve"><value>Paketteki BetterSteamTools kurulamadı. Steam uygulamasını kapatıp klasör izinlerini kontrol edin; önceki dosyalar mümkün olduğunca geri yüklendi.</value></data>
-  <data name="LocalMode_OpenHint" xml:space="preserve"><value>OpenLuaPack, yerel Lua ve gerçek önbellek verilerinden manifest paketi hazırlar. Steam entegrasyonu için gömülü BetterSteamTools motorunu kullanabilir; eksikse yerel ekleme sırasında kurulum onayı açılır. Hesap lisansı üretmez.</value></data>
+  <data name="LocalMode_OpenHint" xml:space="preserve"><value>OpenLuaPack AppID ile canlı kaynaklardan güncel Lua ve manifest dosyalarını alır ve kurulumdan önce doğrular. Eksik paket yerine önbellek veya boş AppID kaydı kullanmaz.</value></data>
   <data name="LocalMode_RequiresBst" xml:space="preserve"><value>Önce Ayarlar üzerinden BetterSteamTools kurun veya OpenLuaPack seçin. Dosya kurulmadı.</value></data>
   <data name="LocalMode_Title" xml:space="preserve"><value>Yerel ekleme modu</value></data>
   <data name="LocalMode_RequiresEngine" xml:space="preserve"><value>Yerel Steam motoru kurulu değil. Paketteki BetterSteamTools kurulumunu tamamlayıp tekrar deneyin. Oyun dosyası kurulmadı.</value></data>
@@ -725,4 +725,6 @@ Hayır - durdur ama dosyaları koru
   <data name="SavedDownloads_Error" xml:space="preserve"><value>Paket açılamadı veya kurulamadı. Listeyi yenileyebilir ya da indirmeyi tekrar deneyebilirsin.</value></data>
   <data name="SavedDownloads_RetryWaiting" xml:space="preserve"><value>Tekrar denemeden önce mevcut işlemin durmasını bekle. İkinci bir indirme başlatılmadı.</value></data>
   <data name="SavedDownloads_Recovered" xml:space="preserve"><value>{0} geçerli geçici paket bulundu. Orijinal dosyalar korundu.</value></data>
+  <data name="OpenLuaPack_Download" xml:space="preserve"><value>OpenLuaPack ile indir</value></data>
+  <data name="OpenLuaPack_NoCompletePackage" xml:space="preserve"><value>Canlı kaynaklar bu AppID için doğrulanabilir Lua + manifest paketi sağlayamadı. Önbellek veya boş AppID kaydı kullanılmadı.</value></data>
 </root>

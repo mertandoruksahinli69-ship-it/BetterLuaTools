@@ -52,7 +52,8 @@ public partial class WalftechDownloadWindow : Window
     }
 
     internal static WalftechService.Result HttpFailure(int status) =>
-        status is 408 or 500 or 502 or 503 or 504 ? WalftechService.Result.ConnectionFailed : WalftechService.Result.Failed;
+        status is 404 or 410 ? WalftechService.Result.Unavailable
+            : status is 408 or 500 or 502 or 503 or 504 ? WalftechService.Result.ConnectionFailed : WalftechService.Result.Failed;
 
     internal static bool IsGeneratorRequest(string address) =>
         Uri.TryCreate(address, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps
@@ -77,6 +78,7 @@ public partial class WalftechDownloadWindow : Window
     internal string? UserDataFolder { get; init; }
     internal ProviderBrowserSession? BrowserSession { get; init; }
     internal DownloadedPackagesService? SavedPackages { get; init; }
+    internal bool RequireDepotData { get; init; }
     internal bool AllowSiteAdvertising { get; init; }
 
     public WalftechDownloadWindow(long appId, Func<string, CancellationToken, Task<bool>> install, Action<string> report)
@@ -502,7 +504,11 @@ public partial class WalftechDownloadWindow : Window
         {
             Status(Strings.Downloads_Status_Installing);
             Hide(); // the main page owns the existing overwrite-confirmation overlay
-            bool installed = await DownloadedImportService.InstallDownloadedPackageAsync(path, _appId, _install, _shutdown.Token, SavedPackages, Provider.ToString());
+            string package = RequireDepotData
+                ? await OpenLuaPackService.CreateFromDownloadAsync(path, _appId, _shutdown.Token) : path;
+            bool installed = await DownloadedImportService.InstallDownloadedPackageAsync(package, _appId, _install,
+                _shutdown.Token, SavedPackages, RequireDepotData ? "OpenLuaPack" : Provider.ToString());
+            if (installed && package != path) { try { File.Delete(path); } catch (IOException) { } }
             if (installed) { Outcome = WalftechService.Result.Installed; Status(Strings.Walftech_Installed); Close(); }
             else { Outcome = WalftechService.Result.Cancelled; Status(Strings.Add_Status_Cancelled); Close(); }
         }

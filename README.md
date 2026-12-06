@@ -5,7 +5,7 @@
 
 # BetterLuaTools
 
-The current build is **1.1.6**. [GitHub releases](https://github.com/mertandoruksahinli69-ship-it/BetterLuaTools/releases)
+The current build is **1.1.7**. [GitHub releases](https://github.com/mertandoruksahinli69-ship-it/BetterLuaTools/releases)
 provide the installer and portable build. `dist/BetterLuaTools-Setup-x64.exe`
 automatically installs the application, .NET, offline WebView2 Runtime,
 the verified native Steam engine and BetterPlugin v2.2. Steam's real CEF window

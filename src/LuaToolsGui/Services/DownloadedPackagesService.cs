@@ -142,7 +142,7 @@ public sealed class DownloadedPackagesService
         var existing = Read().FirstOrDefault(p => p.AppId == appId && p.Sha256 == digest && FileAvailable(p));
         if (existing is not null) return existing;
         EnsureDirectory();
-        var package = new Package(Guid.NewGuid().ToString("N"), appId, provider is "Walftech" or "OpenLua" or "Remlua" or "Local" ? provider : "FastLua",
+        var package = new Package(Guid.NewGuid().ToString("N"), appId, provider is "Walftech" or "OpenLua" or "Remlua" or "Local" or "OpenLuaPack" ? provider : "FastLua",
             Path.GetExtension(source).ToLowerInvariant(), digest, new FileInfo(source).Length, DateTimeOffset.UtcNow, PackageState.Ready);
         string directory = DirectoryFor(package.Id);
         Directory.CreateDirectory(directory);

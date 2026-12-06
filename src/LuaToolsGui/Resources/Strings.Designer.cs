@@ -706,4 +706,6 @@ public static class Strings
     public static string Repair_MissingExecutable => Get(nameof(Repair_MissingExecutable));
     public static string Add_Normal => Get(nameof(Add_Normal));
     public static string Add_NormalHint => Get(nameof(Add_NormalHint));
+    public static string OpenLuaPack_Download => Get(nameof(OpenLuaPack_Download));
+    public static string OpenLuaPack_NoCompletePackage => Get(nameof(OpenLuaPack_NoCompletePackage));
 }

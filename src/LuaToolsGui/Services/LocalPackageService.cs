@@ -10,6 +10,7 @@ public sealed class LocalPackageService(SteamService steam, LuaVault vault,
     SettingsService? settings = null, UnlockerService? unlocker = null)
 {
     public sealed record Entry(string Path, bool HasDepotData);
+    public bool UseOpenLuaPack => settings?.LocalAddMode == SettingsService.OpenLuaPack;
 
     public bool NeedsLocalEngine => unlocker is not null && (settings?.LocalAddMode == SettingsService.BetterSteamTools
         ? !unlocker.HasBetterSteamTools : !unlocker.HasCompatibleLuaBackend);
